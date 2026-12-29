@@ -15,6 +15,7 @@ import firestoreApi from '../services/firestoreService';
 import { auth } from '../firebase';
 import IconButton from '@mui/material/IconButton';
 import CloseIcon from '@mui/icons-material/Close';
+import { getStoredSelectionCount } from '../utils/selectionBytes';
 
 type Item = { id: string; title: string; percent?: number };
 
@@ -70,7 +71,8 @@ export default function SummaryDialog({ open, onClose, onNavigate }: { open: boo
               console.error('Failed to load user progress for', f.id, err);
             }
 
-            const percent = data ? Math.round(((Number(data.index) + 1) / total) * 100) : 0;
+            const count = getStoredSelectionCount(data);
+            const percent = total > 0 ? Math.round((count / total) * 100) : 0;
 
             if (percent >= 100) {
               completed.push({ id: f.id, title: f.title });

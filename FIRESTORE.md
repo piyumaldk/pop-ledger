@@ -6,9 +6,9 @@ Structure
 - `/users/{uid}` — user doc with small profile and current selections
   - fields: `currentGame?: string`, `currentSeries?: string`, optional profile fields
 - `/users/{uid}/games/{gameId}` — subcollection for user's games
-  - fields: `index: number`, optional `updatedAt`, `title` etc.
+  - fields: `selection: Bytes` (one bit per item), optional `updatedAt`
 - `/users/{uid}/series/{seriesId}` — subcollection for user's series
-  - fields: `index: number`, optional `updatedAt`
+  - fields: `selection: Bytes` (one bit per item), optional `updatedAt`
 
 Why this model
 - Reading `currentGame`/`currentSeries` is a single doc read (cheap).

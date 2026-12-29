@@ -248,7 +248,7 @@ export default function DetailChecklist({ file, checked, onToggle, loading }: Pr
             <Box component="span" sx={{ color: 'primary.main', fontWeight: 700 }}>
               {pendingUncheck?.title}
             </Box>{' '}
-            will clear it & items after it
+            will clear only this item
           </Typography>
         </DialogContent>
         <DialogActions sx={{ px: 3, pb: 2.5 }}>

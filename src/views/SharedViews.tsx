@@ -13,6 +13,11 @@ import Divider from '@mui/material/Divider';
 import { auth } from '../firebase';
 import firestoreApi from '../services/firestoreService';
 import DetailChecklist from './DetailChecklist';
+import {
+  checkedToSelectionBytes,
+  selectionBytesToChecked,
+  toSelectionUint8Array,
+} from '../utils/selectionBytes';
 // Card-scoped loaders handled by ListDetailView; keep FullScreenLoader for global use in App
 
 function toListItems(files: ParsedFile[]) {
@@ -47,17 +52,8 @@ function GameDetailView({ file, uid, gameId, onLoadingChange, parentLoading }: {
           return;
         }
 
-        // Reconstruct checked map from stored index
-        const next: Record<string, boolean> = {};
-        let count = 0;
-        for (let si = 0; si < file.sections.length; si++) {
-          for (let ii = 0; ii < file.sections[si].items.length; ii++) {
-            if (count <= data.index) {
-              next[`${si}-${ii}`] = true;
-            }
-            count++;
-          }
-        }
+        const storedBytes = toSelectionUint8Array(data.selection);
+        const next = storedBytes ? selectionBytesToChecked(storedBytes, file) : {};
         setChecked(next);
       } catch (err) {
         console.error('Failed to load game state', err);
@@ -73,67 +69,13 @@ function GameDetailView({ file, uid, gameId, onLoadingChange, parentLoading }: {
   }, [uid, gameId, file.sections, onLoadingChange]);
 
   const toggle = async (key: string) => {
-    const [siStr, iiStr] = key.split('-');
-    const si = Number(siStr);
-    const ii = Number(iiStr);
-    
-    // Calculate global index (flat list index across all sections)
-    let globalIndex = 0;
-    for (let s = 0; s < si; s++) {
-      globalIndex += file.sections[s].items.length;
-    }
-    globalIndex += ii;
-
     const wasChecked = !!checked[key];
-
-    setChecked((c) => {
-      const next = { ...c };
-      const currently = !!c[key];
-      const sectionsCount = file.sections.length;
-
-      if (!currently) {
-        // checking: mark all items in all previous sections
-        for (let s = 0; s < si; s++) {
-          const len = (file.sections[s] && file.sections[s].items.length) || 0;
-          for (let j = 0; j < len; j++) {
-            next[`${s}-${j}`] = true;
-          }
-        }
-        // mark this section items up to ii
-        const thisLen = (file.sections[si] && file.sections[si].items.length) || (ii + 1);
-        for (let j = 0; j <= Math.min(ii, thisLen - 1); j++) {
-          next[`${si}-${j}`] = true;
-        }
-      } else {
-        // unchecking: uncheck this item and all items in later sections
-        const thisLen = (file.sections[si] && file.sections[si].items.length) || (ii + 1);
-        for (let j = ii; j < thisLen; j++) {
-          next[`${si}-${j}`] = false;
-        }
-        for (let s = si + 1; s < sectionsCount; s++) {
-          const len = (file.sections[s] && file.sections[s].items.length) || 0;
-          for (let j = 0; j < len; j++) {
-            next[`${s}-${j}`] = false;
-          }
-        }
-      }
-      return next;
-    });
+    const nextChecked = { ...checked, [key]: !wasChecked };
+    setChecked(nextChecked);
 
     // Update Firestore
     try {
-      if (!wasChecked) {
-        // User just checked item at globalIndex
-        await firestoreApi.setGame(uid, gameId, globalIndex);
-      } else {
-        // User just unchecked item at globalIndex
-        // If globalIndex is 0 (first item), delete the game doc; otherwise update to globalIndex - 1
-        if (globalIndex === 0) {
-          await firestoreApi.deleteGame(uid, gameId);
-        } else {
-          await firestoreApi.setGame(uid, gameId, globalIndex - 1);
-        }
-      }
+      await firestoreApi.setGame(uid, gameId, checkedToSelectionBytes(nextChecked, file));
     } catch (err) {
       console.error('Failed to update Firestore', err);
     }
@@ -172,17 +114,8 @@ function SeriesDetailView({ file, uid, seriesId, onLoadingChange, parentLoading 
           return;
         }
 
-        // Reconstruct checked map from stored index
-        const next: Record<string, boolean> = {};
-        let count = 0;
-        for (let si = 0; si < file.sections.length; si++) {
-          for (let ii = 0; ii < file.sections[si].items.length; ii++) {
-            if (count <= data.index) {
-              next[`${si}-${ii}`] = true;
-            }
-            count++;
-          }
-        }
+        const storedBytes = toSelectionUint8Array(data.selection);
+        const next = storedBytes ? selectionBytesToChecked(storedBytes, file) : {};
         setChecked(next);
       } catch (err) {
         console.error('Failed to load series state', err);
@@ -198,67 +131,13 @@ function SeriesDetailView({ file, uid, seriesId, onLoadingChange, parentLoading 
   }, [uid, seriesId, file.sections, onLoadingChange]);
 
   const toggle = async (key: string) => {
-    const [siStr, iiStr] = key.split('-');
-    const si = Number(siStr);
-    const ii = Number(iiStr);
-    
-    // Calculate global index (flat list index across all sections)
-    let globalIndex = 0;
-    for (let s = 0; s < si; s++) {
-      globalIndex += file.sections[s].items.length;
-    }
-    globalIndex += ii;
-
     const wasChecked = !!checked[key];
-
-    setChecked((c) => {
-      const next = { ...c };
-      const currently = !!c[key];
-      const sectionsCount = file.sections.length;
-
-      if (!currently) {
-        // checking: mark all items in all previous sections
-        for (let s = 0; s < si; s++) {
-          const len = (file.sections[s] && file.sections[s].items.length) || 0;
-          for (let j = 0; j < len; j++) {
-            next[`${s}-${j}`] = true;
-          }
-        }
-        // mark this section items up to ii
-        const thisLen = (file.sections[si] && file.sections[si].items.length) || (ii + 1);
-        for (let j = 0; j <= Math.min(ii, thisLen - 1); j++) {
-          next[`${si}-${j}`] = true;
-        }
-      } else {
-        // unchecking: uncheck this item and all items in later sections
-        const thisLen = (file.sections[si] && file.sections[si].items.length) || (ii + 1);
-        for (let j = ii; j < thisLen; j++) {
-          next[`${si}-${j}`] = false;
-        }
-        for (let s = si + 1; s < sectionsCount; s++) {
-          const len = (file.sections[s] && file.sections[s].items.length) || 0;
-          for (let j = 0; j < len; j++) {
-            next[`${s}-${j}`] = false;
-          }
-        }
-      }
-      return next;
-    });
+    const nextChecked = { ...checked, [key]: !wasChecked };
+    setChecked(nextChecked);
 
     // Update Firestore
     try {
-      if (!wasChecked) {
-        // User just checked item at globalIndex
-        await firestoreApi.setSeries(uid, seriesId, globalIndex);
-      } else {
-        // User just unchecked item at globalIndex
-        // If globalIndex is 0 (first item), delete the series doc; otherwise update to globalIndex - 1
-        if (globalIndex === 0) {
-          await firestoreApi.deleteSeries(uid, seriesId);
-        } else {
-          await firestoreApi.setSeries(uid, seriesId, globalIndex - 1);
-        }
-      }
+      await firestoreApi.setSeries(uid, seriesId, checkedToSelectionBytes(nextChecked, file));
     } catch (err) {
       console.error('Failed to update Firestore', err);
     }
