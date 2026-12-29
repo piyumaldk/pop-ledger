@@ -5,6 +5,7 @@ dist/
 .DS_Store
 .vscode/
 npm-debug.log
+firebase-debug.log
 yarn-error.log
 .firebase/
 .log

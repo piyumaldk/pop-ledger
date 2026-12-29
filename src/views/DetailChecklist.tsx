@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { Fragment, useState, useRef, useEffect } from 'react';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import { useTheme, alpha } from '@mui/material/styles';
@@ -9,17 +9,21 @@ import ListItem from '@mui/material/ListItem';
 import ListItemIcon from '@mui/material/ListItemIcon';
 import Checkbox from '@mui/material/Checkbox';
 import ListItemText from '@mui/material/ListItemText';
+import IconButton from '@mui/material/IconButton';
 import Dialog from '@mui/material/Dialog';
 import DialogTitle from '@mui/material/DialogTitle';
 import DialogContent from '@mui/material/DialogContent';
 import DialogActions from '@mui/material/DialogActions';
 import Button from '@mui/material/Button';
 import WarningAmberIconImport from '@mui/icons-material/WarningAmber';
+import ExpandMoreIconImport from '@mui/icons-material/ExpandMore';
+import Collapse from '@mui/material/Collapse';
 import type { ParsedFile } from '../utils/contentLoader';
 import { unwrapIcon } from '../utils/iconImport';
 
 const HourglassTopIcon = unwrapIcon(HourglassTopIconImport);
 const WarningAmberIcon = unwrapIcon(WarningAmberIconImport);
+const ExpandMoreIcon = unwrapIcon(ExpandMoreIconImport);
 
 interface Props {
   file: ParsedFile;
@@ -39,6 +43,8 @@ export default function DetailChecklist({ file, checked, onToggle, loading }: Pr
   const theme = useTheme();
   const [scrolled, setScrolled] = useState(false);
   const [pendingUncheck, setPendingUncheck] = useState<{ key: string; title: string } | null>(null);
+  const [expandedNoteKey, setExpandedNoteKey] = useState<string | null>(null);
+  const [checkboxHoveredKey, setCheckboxHoveredKey] = useState<string | null>(null);
   const scrollRef = useRef<HTMLDivElement | null>(null);
 
   const handleToggleRequest = (key: string, title: string, isChecked: boolean) => {
@@ -189,11 +195,13 @@ export default function DetailChecklist({ file, checked, onToggle, loading }: Pr
               {section.items.map((it, ii) => {
                 const key = `${si}-${ii}`;
                 const isChecked = !!checked[key];
+                const noteExpanded = expandedNoteKey === key;
                 const itemIndex = file.sections
                   .slice(0, si)
                   .reduce((count, currentSection) => count + currentSection.items.length, 0) + ii;
                 return (
-                  <ListItem key={key} disablePadding sx={{
+                  <Fragment key={key}>
+                  <ListItem disablePadding sx={{
                     py: 0.125,
                     borderRadius: 2,
                     transition: 'background 0.15s ease',
@@ -204,14 +212,20 @@ export default function DetailChecklist({ file, checked, onToggle, loading }: Pr
                       animation: 'checklistReveal 420ms cubic-bezier(0.22, 1, 0.36, 1) both',
                       animationDelay: `${Math.min(itemIndex * 28, 700)}ms`,
                     }),
-                    '&:hover': { background: alpha(theme.palette.primary.main, 0.06) },
+                    background: checkboxHoveredKey === key
+                      ? alpha(theme.palette.primary.main, 0.06)
+                      : 'transparent',
                   }}>
-                    <ListItemIcon sx={{ minWidth: 36 }}>
+                    <ListItemIcon
+                      onMouseEnter={() => setCheckboxHoveredKey(key)}
+                      onMouseLeave={() => setCheckboxHoveredKey((current) => current === key ? null : current)}
+                      sx={{ minWidth: 36 }}
+                    >
                       <Checkbox
                         size="small"
                         edge="start"
                         checked={isChecked}
-                        onChange={() => handleToggleRequest(key, it, isChecked)}
+                        onChange={() => handleToggleRequest(key, it.title, isChecked)}
                         sx={{
                           color: alpha(theme.palette.primary.main, 0.4),
                           '&.Mui-checked': { color: 'primary.main' },
@@ -222,7 +236,8 @@ export default function DetailChecklist({ file, checked, onToggle, loading }: Pr
                       />
                     </ListItemIcon>
                     <ListItemText
-                      primary={it}
+                      primary={it.title}
+                      sx={{ flex: '0 1 auto', minWidth: 0 }}
                       primaryTypographyProps={{
                         sx: {
                           fontSize: '0.875rem',
@@ -233,7 +248,53 @@ export default function DetailChecklist({ file, checked, onToggle, loading }: Pr
                         },
                       }}
                     />
+                    {it.note && (
+                      <IconButton
+                        size="small"
+                        aria-label={noteExpanded ? `Hide note for ${it.title}` : `Show note for ${it.title}`}
+                        onClick={() => setExpandedNoteKey((current) => current === key ? null : key)}
+                        sx={{
+                          ml: 0.25,
+                          mr: 0.5,
+                          color: noteExpanded ? 'primary.main' : 'text.secondary',
+                          transition: 'color 0.2s ease',
+                        }}
+                      >
+                        <ExpandMoreIcon
+                          sx={{
+                            fontSize: 20,
+                            transform: noteExpanded ? 'rotate(180deg)' : 'rotate(0deg)',
+                            transition: 'transform 0.2s ease',
+                          }}
+                        />
+                      </IconButton>
+                    )}
                   </ListItem>
+                  {it.note && (
+                    <Collapse in={noteExpanded} timeout={220} unmountOnExit>
+                      <Box sx={{
+                        ml: 4.5,
+                        mr: 1,
+                        mt: 0.75,
+                        mb: 1,
+                        px: 1.5,
+                        py: 1,
+                        borderLeft: `2px solid ${alpha(theme.palette.primary.main, 0.35)}`,
+                        borderRadius: '0 8px 8px 0',
+                        background: alpha(theme.palette.primary.main, 0.055),
+                      }}>
+                        <Typography sx={{
+                          fontSize: '0.82rem',
+                          lineHeight: 1.55,
+                          color: 'text.secondary',
+                          whiteSpace: 'pre-line',
+                        }}>
+                          {it.note}
+                        </Typography>
+                      </Box>
+                    </Collapse>
+                  )}
+                  </Fragment>
                 );
               })}
             </List>
