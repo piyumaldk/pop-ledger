@@ -15,6 +15,7 @@ import firestoreApi from '../services/firestoreService';
 import DetailChecklist from './DetailChecklist';
 import {
   checkedToSelectionBytes,
+  countSelectionBits,
   selectionBytesToChecked,
   toSelectionUint8Array,
 } from '../utils/selectionBytes';
@@ -75,7 +76,12 @@ function GameDetailView({ file, uid, gameId, onLoadingChange, parentLoading }: {
 
     // Update Firestore
     try {
-      await firestoreApi.setGame(uid, gameId, checkedToSelectionBytes(nextChecked, file));
+      const selection = checkedToSelectionBytes(nextChecked, file);
+      if (countSelectionBits(selection) === 0) {
+        await firestoreApi.deleteGame(uid, gameId);
+      } else {
+        await firestoreApi.setGame(uid, gameId, selection);
+      }
     } catch (err) {
       console.error('Failed to update Firestore', err);
     }
@@ -137,7 +143,12 @@ function SeriesDetailView({ file, uid, seriesId, onLoadingChange, parentLoading 
 
     // Update Firestore
     try {
-      await firestoreApi.setSeries(uid, seriesId, checkedToSelectionBytes(nextChecked, file));
+      const selection = checkedToSelectionBytes(nextChecked, file);
+      if (countSelectionBits(selection) === 0) {
+        await firestoreApi.deleteSeries(uid, seriesId);
+      } else {
+        await firestoreApi.setSeries(uid, seriesId, selection);
+      }
     } catch (err) {
       console.error('Failed to update Firestore', err);
     }

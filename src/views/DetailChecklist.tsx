@@ -3,7 +3,7 @@ import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import { useTheme, alpha } from '@mui/material/styles';
 import CircularProgress from '@mui/material/CircularProgress';
-import HourglassTopIcon from '@mui/icons-material/HourglassTop';
+import HourglassTopIconImport from '@mui/icons-material/HourglassTop';
 import List from '@mui/material/List';
 import ListItem from '@mui/material/ListItem';
 import ListItemIcon from '@mui/material/ListItemIcon';
@@ -14,8 +14,12 @@ import DialogTitle from '@mui/material/DialogTitle';
 import DialogContent from '@mui/material/DialogContent';
 import DialogActions from '@mui/material/DialogActions';
 import Button from '@mui/material/Button';
-import WarningAmberIcon from '@mui/icons-material/WarningAmber';
+import WarningAmberIconImport from '@mui/icons-material/WarningAmber';
 import type { ParsedFile } from '../utils/contentLoader';
+import { unwrapIcon } from '../utils/iconImport';
+
+const HourglassTopIcon = unwrapIcon(HourglassTopIconImport);
+const WarningAmberIcon = unwrapIcon(WarningAmberIconImport);
 
 interface Props {
   file: ParsedFile;

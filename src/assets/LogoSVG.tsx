@@ -6,7 +6,7 @@ interface LogoSVGProps {
   style?: React.CSSProperties;
 }
 
-export default function LogoSVG({ width = '100%', height = 'auto', style }: LogoSVGProps) {
+export default function LogoSVG({ width = '100%', height, style }: LogoSVGProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -14,7 +14,10 @@ export default function LogoSVG({ width = '100%', height = 'auto', style }: Logo
       fill="none"
       width={width}
       height={height}
-      style={style}
+      style={{
+        height: height === undefined ? 'auto' : undefined,
+        ...style,
+      }}
       aria-label="PoPLedger logo"
       role="img"
     >

@@ -5,10 +5,14 @@ import DialogContent from '@mui/material/DialogContent';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
 import IconButton from '@mui/material/IconButton';
-import CloseIcon from '@mui/icons-material/Close';
-import GitHubIcon from '@mui/icons-material/GitHub';
+import CloseIconImport from '@mui/icons-material/Close';
+import GitHubIconImport from '@mui/icons-material/GitHub';
 import { useTheme } from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
+import { unwrapIcon } from '../utils/iconImport';
+
+const CloseIcon = unwrapIcon(CloseIconImport);
+const GitHubIcon = unwrapIcon(GitHubIconImport);
 
 export default function AboutDialog({ open, onClose, onNavigate, onOpenSummary }: { open: boolean; onClose: () => void; onNavigate: (page: 'games' | 'series') => void; onOpenSummary: () => void }) {
   const theme = useTheme();

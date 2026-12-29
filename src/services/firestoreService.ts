@@ -62,6 +62,16 @@ export async function getSeries(uid: string, seriesId: string) {
   return snap.exists() ? (snap.data() as Record<string, any>) : null;
 }
 
+export async function deleteGame(uid: string, gameId: string) {
+  if (!db) throw new Error('Firestore not initialized');
+  await deleteDoc(doc(db, 'users', uid, 'games', gameId));
+}
+
+export async function deleteSeries(uid: string, seriesId: string) {
+  if (!db) throw new Error('Firestore not initialized');
+  await deleteDoc(doc(db, 'users', uid, 'series', seriesId));
+}
+
 export async function deleteAllUserData(uid: string) {
   if (!db) throw new Error('Firestore not initialized');
   // delete games
@@ -97,4 +107,6 @@ export default {
   setSeries,
   getSeries,
   deleteAllUserData,
+  deleteGame,
+  deleteSeries,
 };

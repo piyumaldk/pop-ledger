@@ -2,13 +2,13 @@ import React, { useState } from 'react';
 import { useTheme, alpha } from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import IconButton from '@mui/material/IconButton';
-import CloseIcon from '@mui/icons-material/Close';
+import CloseIconImport from '@mui/icons-material/Close';
 import Drawer from '@mui/material/Drawer';
 import { useMobileMenu } from '../contexts/MobileMenuContext';
 import ButtonBase from '@mui/material/ButtonBase';
 import TextField from '@mui/material/TextField';
 import InputAdornment from '@mui/material/InputAdornment';
-import SearchIcon from '@mui/icons-material/Search';
+import SearchIconImport from '@mui/icons-material/Search';
 import Grid from '@mui/material/Grid';
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
@@ -19,6 +19,10 @@ import ListItem from '@mui/material/ListItem';
 import ListItemText from '@mui/material/ListItemText';
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
+import { unwrapIcon } from '../utils/iconImport';
+
+const CloseIcon = unwrapIcon(CloseIconImport);
+const SearchIcon = unwrapIcon(SearchIconImport);
 import CardLoader from '../components/CardLoader';
 
 export type ListItem = { id: string; title: string; desc?: string };

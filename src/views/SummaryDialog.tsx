@@ -9,12 +9,16 @@ import Chip from '@mui/material/Chip';
 import Divider from '@mui/material/Divider';
 import { useTheme } from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import CheckIcon from '@mui/icons-material/Check';
+import CheckIconImport from '@mui/icons-material/Check';
 import { loadResources, ParsedFile } from '../utils/contentLoader';
 import firestoreApi from '../services/firestoreService';
 import { auth } from '../firebase';
 import IconButton from '@mui/material/IconButton';
-import CloseIcon from '@mui/icons-material/Close';
+import CloseIconImport from '@mui/icons-material/Close';
+import { unwrapIcon } from '../utils/iconImport';
+
+const CheckIcon = unwrapIcon(CheckIconImport);
+const CloseIcon = unwrapIcon(CloseIconImport);
 import { getStoredSelectionCount } from '../utils/selectionBytes';
 
 type Item = { id: string; title: string; percent?: number };
