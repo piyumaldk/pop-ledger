@@ -44,7 +44,6 @@ export default function DetailChecklist({ file, checked, onToggle, loading }: Pr
   const [scrolled, setScrolled] = useState(false);
   const [pendingUncheck, setPendingUncheck] = useState<{ key: string; title: string } | null>(null);
   const [expandedNoteKey, setExpandedNoteKey] = useState<string | null>(null);
-  const [checkboxHoveredKey, setCheckboxHoveredKey] = useState<string | null>(null);
   const scrollRef = useRef<HTMLDivElement | null>(null);
 
   const handleToggleRequest = (key: string, title: string, isChecked: boolean) => {
@@ -203,6 +202,9 @@ export default function DetailChecklist({ file, checked, onToggle, loading }: Pr
                   <Fragment key={key}>
                   <ListItem disablePadding sx={{
                     py: 0.125,
+                    ml: '-36px',
+                    width: 'calc(100% + 36px)',
+                    pl: '36px',
                     borderRadius: 2,
                     transition: 'background 0.15s ease',
                     ...(loading ? {
@@ -212,42 +214,48 @@ export default function DetailChecklist({ file, checked, onToggle, loading }: Pr
                       animation: 'checklistReveal 420ms cubic-bezier(0.22, 1, 0.36, 1) both',
                       animationDelay: `${Math.min(itemIndex * 28, 700)}ms`,
                     }),
-                    background: checkboxHoveredKey === key
-                      ? alpha(theme.palette.primary.main, 0.06)
-                      : 'transparent',
+                    '&:hover': {
+                      background: alpha(theme.palette.primary.main, 0.06),
+                    },
                   }}>
-                    <ListItemIcon
-                      onMouseEnter={() => setCheckboxHoveredKey(key)}
-                      onMouseLeave={() => setCheckboxHoveredKey((current) => current === key ? null : current)}
-                      sx={{ minWidth: 36 }}
-                    >
-                      <Checkbox
-                        size="small"
-                        edge="start"
-                        checked={isChecked}
-                        onChange={() => handleToggleRequest(key, it.title, isChecked)}
-                        sx={{
-                          color: alpha(theme.palette.primary.main, 0.4),
-                          '&.Mui-checked': { color: 'primary.main' },
-                          padding: '4px',
-                          transition: 'transform 0.15s ease, color 0.15s ease',
-                          '&:hover': { transform: 'scale(1.15)' },
+                    <Box sx={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      flex: '0 1 auto',
+                      minWidth: 0,
+                    }}>
+                      <ListItemIcon sx={{ minWidth: 36 }}>
+                        <Checkbox
+                          size="small"
+                          edge="start"
+                          checked={isChecked}
+                          onChange={() => handleToggleRequest(key, it.title, isChecked)}
+                          sx={{
+                            color: alpha(theme.palette.primary.main, 0.4),
+                            '&.Mui-checked': { color: 'primary.main' },
+                            padding: '4px',
+                            transition: 'transform 0.15s ease, color 0.15s ease',
+                            '&:hover': {
+                              backgroundColor: 'transparent !important',
+                              transform: 'scale(1.15)',
+                            },
+                          }}
+                        />
+                      </ListItemIcon>
+                      <ListItemText
+                        primary={it.title}
+                        sx={{ flex: '0 1 auto', minWidth: 0 }}
+                        primaryTypographyProps={{
+                          sx: {
+                            fontSize: '0.875rem',
+                            color: isChecked ? alpha(theme.palette.text.primary, 0.45) : 'text.primary',
+                            textDecoration: isChecked ? 'line-through' : 'none',
+                            transition: 'color 0.2s ease, text-decoration 0.2s ease',
+                            lineHeight: 1.5,
+                          },
                         }}
                       />
-                    </ListItemIcon>
-                    <ListItemText
-                      primary={it.title}
-                      sx={{ flex: '0 1 auto', minWidth: 0 }}
-                      primaryTypographyProps={{
-                        sx: {
-                          fontSize: '0.875rem',
-                          color: isChecked ? alpha(theme.palette.text.primary, 0.45) : 'text.primary',
-                          textDecoration: isChecked ? 'line-through' : 'none',
-                          transition: 'color 0.2s ease, text-decoration 0.2s ease',
-                          lineHeight: 1.5,
-                        },
-                      }}
-                    />
+                    </Box>
                     {it.note && (
                       <IconButton
                         size="small"
