@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { useTheme } from '@mui/material/styles';
+import { useTheme, alpha } from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import AppBar from "@mui/material/AppBar";
 import Box from "@mui/material/Box";
@@ -43,8 +43,16 @@ import InfoOutlinedIconImport from '@mui/icons-material/InfoOutlined';
 import CodeIconImport from '@mui/icons-material/Code';
 import DeleteOutlineIconImport from '@mui/icons-material/DeleteOutline';
 import LogoutIconImport from '@mui/icons-material/Logout';
+import GetAppIconImport from '@mui/icons-material/GetApp';
+import PhoneIphoneIconImport from '@mui/icons-material/PhoneIphone';
+import AndroidIconImport from '@mui/icons-material/Android';
+import LaptopMacIconImport from '@mui/icons-material/LaptopMac';
+import DesktopWindowsIconImport from '@mui/icons-material/DesktopWindows';
+import ShareIconImport from '@mui/icons-material/Share';
+import AddToHomeScreenIconImport from '@mui/icons-material/AddToHomeScreen';
 import { onAuthStateChanged, User } from "firebase/auth";
 import LogoSVG from './assets/LogoSVG';
+import loginImage from './assets/image.png';
 import { terminate } from 'firebase/firestore';
 import { unwrapIcon } from './utils/iconImport';
 
@@ -61,6 +69,18 @@ const InfoOutlinedIcon = unwrapIcon(InfoOutlinedIconImport);
 const CodeIcon = unwrapIcon(CodeIconImport);
 const DeleteOutlineIcon = unwrapIcon(DeleteOutlineIconImport);
 const LogoutIcon = unwrapIcon(LogoutIconImport);
+const GetAppIcon = unwrapIcon(GetAppIconImport);
+const PhoneIphoneIcon = unwrapIcon(PhoneIphoneIconImport);
+const AndroidIcon = unwrapIcon(AndroidIconImport);
+const LaptopMacIcon = unwrapIcon(LaptopMacIconImport);
+const DesktopWindowsIcon = unwrapIcon(DesktopWindowsIconImport);
+const ShareIcon = unwrapIcon(ShareIconImport);
+const AddToHomeScreenIcon = unwrapIcon(AddToHomeScreenIconImport);
+
+type BeforeInstallPromptEvent = Event & {
+  prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }>;
+};
 
 function HeaderMenuToggler() {
   const { open, setOpen } = useMobileMenu();
@@ -156,6 +176,12 @@ export default function App() {
   const [firebaseOk, setFirebaseOk] = useState(true);
   const [fabOpen, setFabOpen] = useState(false);
   const [refreshingApp, setRefreshingApp] = useState(false);
+  const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
+  const [installDialogOpen, setInstallDialogOpen] = useState(false);
+  const [standalone, setStandalone] = useState(() =>
+    window.matchMedia('(display-mode: standalone)').matches
+    || (navigator as Navigator & { standalone?: boolean }).standalone === true
+  );
   const [resourceCounts, setResourceCounts] = useState<{games?: number | string, series?: number | string}>({});
 
   useEffect(() => {
@@ -175,6 +201,34 @@ export default function App() {
       setAuthLoading(false);
       return () => {};
     }
+  }, []);
+
+  const handleInstallClick = async () => {
+    if (installPrompt) {
+      await installPrompt.prompt();
+      const choice = await installPrompt.userChoice;
+      setInstallPrompt(null);
+      if (choice.outcome === 'accepted') setStandalone(true);
+      return;
+    }
+    setInstallDialogOpen(true);
+  };
+
+  useEffect(() => {
+    const onBeforeInstallPrompt = (event: Event) => {
+      event.preventDefault();
+      setInstallPrompt(event as BeforeInstallPromptEvent);
+    };
+    const onAppInstalled = () => {
+      setInstallPrompt(null);
+      setStandalone(true);
+    };
+    window.addEventListener('beforeinstallprompt', onBeforeInstallPrompt);
+    window.addEventListener('appinstalled', onAppInstalled);
+    return () => {
+      window.removeEventListener('beforeinstallprompt', onBeforeInstallPrompt);
+      window.removeEventListener('appinstalled', onAppInstalled);
+    };
   }, []);
 
   const handleSignIn = async () => {
@@ -470,8 +524,14 @@ export default function App() {
                       sx={{ width: 36, height: 36, bgcolor: user.photoURL ? undefined : 'grey.700', border: '2px solid', borderColor: 'divider' }}
                       imgProps={{ crossOrigin: 'anonymous', referrerPolicy: 'no-referrer' }}
                     />
+
                     <Typography sx={{ fontWeight: 600, color: 'secondary.main' }}>{user.displayName ?? user.email}</Typography>
                   </MenuItem>
+                )}
+                {!standalone && (
+                  <AccountMenuItem icon={<GetAppIcon fontSize="small" />} onClick={() => { handleMenuClose(); handleInstallClick(); }}>
+                    Install app
+                  </AccountMenuItem>
                 )}
                 <AccountMenuItem icon={<InfoOutlinedIcon fontSize="small" />} onClick={() => { setAboutOpen(true); handleMenuClose(); }}>
                   About us
@@ -629,6 +689,7 @@ export default function App() {
         </MobileMenuProvider>
         </>
       ) : (
+        <>
         <Box sx={{
           flex: 1,
           minHeight: 'calc(var(--vh, 1vh) * 100)',
@@ -680,6 +741,7 @@ export default function App() {
           }} />
 
           {/* Content */}
+          {isMobile ? (
           <Box sx={{
             position: 'relative', zIndex: 1,
             display: 'flex', flexDirection: 'column', alignItems: 'center',
@@ -697,6 +759,26 @@ export default function App() {
               <LogoSVG width="100%" />
             </Box>
 
+            {!standalone && (
+              <Button
+                variant="outlined"
+                startIcon={<GetAppIcon />}
+                onClick={handleInstallClick}
+                sx={{
+                  borderColor: 'primary.main',
+                  color: 'primary.main',
+                  borderRadius: 3,
+                  px: 2.5,
+                  '&:hover': {
+                    borderColor: 'primary.light',
+                    background: 'rgba(34,211,238,0.08)',
+                  },
+                }}
+              >
+                Install app
+              </Button>
+            )}
+
             {/* Headline */}
             <Box sx={{ textAlign: 'center' }}>
               <Typography sx={{
@@ -707,12 +789,39 @@ export default function App() {
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
                 backgroundClip: 'text',
-                mb: 1.5,
+                position: 'relative',
+                zIndex: 5,
+                marginBottom: '-18px',
+                display: 'inline-block',
+                overflow: 'visible',
                 letterSpacing: '0.01em',
-                lineHeight: 1.2,
+                lineHeight: 1.55,
+                transform: 'translateY(-16px)',
+                pb: 2,
               }}>
                 PoPLedger
               </Typography>
+              {!standalone && (
+                <Button
+                  variant="outlined"
+                  startIcon={<GetAppIcon />}
+                  onClick={handleInstallClick}
+                  sx={{
+                    mt: 3,
+                    mb: 2,
+                    borderColor: 'primary.main',
+                    color: 'primary.main',
+                    borderRadius: 3,
+                    px: 2.5,
+                    '&:hover': {
+                      borderColor: 'primary.light',
+                      background: 'rgba(34,211,238,0.08)',
+                    },
+                  }}
+                >
+                  Install app
+                </Button>
+              )}
               <Typography sx={{
                 color: 'text.secondary',
                 fontSize: { xs: '1rem', md: '1.1rem' },
@@ -722,7 +831,7 @@ export default function App() {
                 <Box component="span" sx={{ color: 'primary.main', fontWeight: 600 }}>{resourceCounts.games ?? '—'} games</Box>
                 {' '}and{' '}
                 <Box component="span" sx={{ color: 'primary.main', fontWeight: 600 }}>{resourceCounts.series ?? '—'} series</Box>
-                {' '}— curated just for you.
+                {' '} curated just for you.
               </Typography>
             </Box>
 
@@ -749,19 +858,22 @@ export default function App() {
 
             {/* Sign in button */}
             <Button
-              variant="contained"
+              variant="outlined"
               size="large"
               onClick={handleSignIn}
               sx={{
                 mt: 1, px: 4, py: 1.75, borderRadius: 3, fontSize: '1rem', fontWeight: 700,
                 minWidth: 260, maxWidth: '90vw',
-                background: 'linear-gradient(135deg, #22d3ee 0%, #67e8f9 60%, #a5f3fc 100%)',
-                color: '#020617',
+                borderColor: 'primary.main',
+                color: 'primary.main',
+                background: 'transparent',
                 letterSpacing: '0.01em',
-                boxShadow: '0 0 0 1px rgba(34,211,238,0.4), 0 8px 40px rgba(34,211,238,0.45)',
+                boxShadow: 'none',
                 '&:hover': {
-                  background: 'linear-gradient(135deg, #67e8f9 0%, #a5f3fc 60%, #cffafe 100%)',
-                  boxShadow: '0 0 0 1px rgba(34,211,238,0.6), 0 8px 56px rgba(34,211,238,0.65)',
+                  borderColor: 'primary.light',
+                  color: 'primary.light',
+                  background: alpha(theme.palette.primary.main, 0.08),
+                  boxShadow: '0 0 0 1px rgba(34,211,238,0.25), 0 8px 28px rgba(34,211,238,0.18)',
                   transform: 'translateY(-2px)',
                 },
               }}
@@ -779,13 +891,263 @@ export default function App() {
 
             {/* Caption */}
             <Typography sx={{ color: 'text.secondary', textAlign: 'center', fontSize: '0.8rem', opacity: 0.75 }}>
-              Your data is private to your account — nothing stored without signing in
+              Your checklist data is private to your account
+              <br />
+              Nothing stored without signing in
             </Typography>
           </Box>
-        </Box>
+      ) : (
+            <Box sx={{
+              position: 'relative',
+              zIndex: 1,
+              width: '100vw',
+              display: 'grid',
+              gridTemplateColumns: '1fr 1fr',
+              gap: 0,
+              alignItems: 'center',
+              animation: 'fadeInUp 0.8s ease both',
+            }}>
+              <Box sx={{
+                minHeight: '100vh',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                px: 5,
+                overflow: 'hidden',
+                background: '#fefefe',
+              }}>
+                <Box component="img" src={loginImage} alt="PoPLedger checklist preview" sx={{
+                  width: 'min(90%, 620px)',
+                  height: 'auto',
+                  objectFit: 'contain',
+                }} />
+              </Box>
+              <Box sx={{
+                minHeight: '100vh',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                px: 5,
+                position: 'relative',
+                overflow: 'hidden',
+                backgroundColor: 'rgba(15,23,42,0.82)',
+                backgroundImage: 'radial-gradient(circle, rgba(34,211,238,0.2) 1px, transparent 1px)',
+                backgroundSize: '28px 28px',
+                backdropFilter: 'blur(18px)',
+              }}>
+              <Box sx={{
+                position: 'absolute',
+                width: 420,
+                height: 420,
+                borderRadius: '50%',
+                background: 'radial-gradient(circle, rgba(34,211,238,0.18) 0%, rgba(8,145,178,0.07) 40%, transparent 70%)',
+                top: '-10%',
+                right: '-10%',
+                animation: 'floatOrb1 12s ease-in-out infinite',
+                pointerEvents: 'none',
+              }} />
+              <Box sx={{
+                position: 'absolute',
+                width: 360,
+                height: 360,
+                borderRadius: '50%',
+                background: 'radial-gradient(circle, rgba(139,92,246,0.16) 0%, rgba(109,40,217,0.05) 40%, transparent 70%)',
+                bottom: '-8%',
+                left: '-8%',
+                animation: 'floatOrb2 9s ease-in-out infinite',
+                pointerEvents: 'none',
+              }} />
+              <Box sx={{
+                position: 'absolute',
+                width: 250,
+                height: 250,
+                borderRadius: '50%',
+                background: 'radial-gradient(circle, rgba(14,165,233,0.12) 0%, transparent 70%)',
+                top: '42%',
+                left: '8%',
+                animation: 'floatOrb3 7s ease-in-out infinite',
+                pointerEvents: 'none',
+              }} />
+              <Box sx={{
+                width: '60%',
+                maxWidth: 600,
+                px: 3,
+                position: 'relative',
+                zIndex: 1,
+                display: 'flex', flexDirection: 'column', alignItems: 'center',
+                gap: 3, textAlign: 'center',
+              }}>
+                  <Box sx={{ textAlign: 'center' }}>
+                    <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+                      <Typography sx={{
+                        fontFamily: "'Pacifico', 'Brush Script MT', cursive",
+                        fontWeight: 400,
+                        fontSize: '3.2rem',
+                        background: 'linear-gradient(135deg, #67e8f9 0%, #22d3ee 30%, #0ea5e9 65%, #a78bfa 100%)',
+                        WebkitBackgroundClip: 'text',
+                        WebkitTextFillColor: 'transparent',
+                        backgroundClip: 'text',
+                        position: 'relative',
+                        zIndex: 5,
+                        marginBottom: '-18px',
+                        display: 'inline-block',
+                        overflow: 'visible',
+                        letterSpacing: '0.01em',
+                        lineHeight: 1.55,
+                        transform: 'translateY(-16px)',
+                        pb: 2,
+                      }}>
+                        PoPLedger
+                      </Typography>
+                      {!standalone && (
+                        <Button
+                          variant="outlined"
+                          startIcon={<GetAppIcon />}
+                          onClick={handleInstallClick}
+                          sx={{
+                            mt: 3,
+                            mb: 2,
+                            borderColor: 'primary.main',
+                            color: 'primary.main',
+                            borderRadius: 3,
+                            px: 2.5,
+                            '&:hover': {
+                              borderColor: 'primary.light',
+                              background: 'rgba(34,211,238,0.08)',
+                            },
+                          }}
+                        >
+                          Install app
+                        </Button>
+                      )}
+                    </Box>
+                    <Typography sx={{
+                      color: 'text.secondary',
+                      fontSize: '1rem',
+                      width: '40vw',
+                      maxWidth: 'none',
+                      lineHeight: 1.7,
+                      mx: 'auto',
+                    }}>
+                      Track your progress across TV series and video games with a beautiful checklist. Explore{' '}
+                      <Box component="span" sx={{ color: 'primary.main', fontWeight: 600 }}>{resourceCounts.games ?? '—'} games</Box>
+                      {' '}and{' '}
+                      <Box component="span" sx={{ color: 'primary.main', fontWeight: 600 }}>{resourceCounts.series ?? '—'} series</Box>
+                      {' '} curated just for you.
+                    </Typography>
+                  </Box>
+                  <Box sx={{ display: 'flex', gap: 2, flexWrap: 'nowrap', justifyContent: 'center' }}>
+                    {[
+                      { icon: <SportsEsportsIcon sx={{ fontSize: 18 }} />, label: 'Games', value: resourceCounts.games ?? '—' },
+                      { icon: <MovieIcon sx={{ fontSize: 18 }} />, label: 'Series', value: resourceCounts.series ?? '—' },
+                    ].map((stat) => (
+                      <Box key={stat.label} sx={{
+                        display: 'flex', alignItems: 'center', gap: 1, px: 2.5, py: 1.25, borderRadius: 3,
+                        background: 'rgba(34,211,238,0.08)',
+                        border: '1px solid rgba(34,211,238,0.2)',
+                        backdropFilter: 'blur(8px)',
+                      }}>
+                        <Box sx={{ color: 'primary.main', display: 'flex', alignItems: 'center', lineHeight: 1 }}>{stat.icon}</Box>
+                        <Typography sx={{ display: 'flex', alignItems: 'center', fontSize: '1rem', fontWeight: 700, lineHeight: 1, color: 'primary.main', whiteSpace: 'nowrap' }}>
+                          {stat.value} {stat.label}
+                        </Typography>
+                      </Box>
+                    ))}
+                  </Box>
+                  <Button
+                    variant="outlined"
+                    size="large"
+                    onClick={handleSignIn}
+                    sx={{
+                      width: '100%', px: 3, py: 1.75, borderRadius: 3, fontSize: '1rem', fontWeight: 700,
+                      borderColor: 'primary.main', color: 'primary.main', background: 'transparent',
+                      '&:hover': {
+                        borderColor: 'primary.light', color: 'primary.light',
+                        background: alpha(theme.palette.primary.main, 0.08),
+                      },
+                    }}
+                  >
+                    <svg width="20" height="20" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" style={{ marginRight: 10, flexShrink: 0 }}>
+                      <g fill="none">
+                        <path fill="#4285F4" d="M43.6 20.5H42V20H24v8h11.3c-1.6 4.6-6 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.1 8.1 2.9l6-6C34 6 29.4 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.8z" />
+                        <path fill="#34A853" d="M6.3 14.6l6.6 4.8C14 16.1 18.6 13 24 13c3.1 0 5.9 1.1 8.1 2.9l6-6C34 6 29.4 4 24 4 16.7 4 10.2 7.8 6.3 14.6z" />
+                        <path fill="#FBBC05" d="M24 44c5.4 0 9.9-2.1 13.3-5.6l-6.3-5.2C28.9 34.6 26.6 35.5 24 35.5c-5.3 0-9.8-3.4-11.3-8h-6.6C6.1 37.1 14 44 24 44z" />
+                        <path fill="#EA4335" d="M43.6 20.5H42V20H24v8h11.3c-.9 2.6-2.6 4.8-4.7 6.4l6.3 5.2C39.9 37.9 44 30.6 44 24c0-1.3-.1-2.6-.4-3.8z" />
+                      </g>
+                    </svg>
+                    Continue with Google
+                  </Button>
+                  <Typography sx={{ color: 'text.secondary', textAlign: 'center', fontSize: '0.8rem', opacity: 0.75 }}>
+                    Your checklist data is private to your account
+                    <br />
+                    Nothing stored without signing in
+                  </Typography>
+                </Box>
+              </Box>
+              </Box>
+
       )}
+      </Box>
+
+      <Dialog
+        open={installDialogOpen}
+        onClose={() => setInstallDialogOpen(false)}
+        fullWidth
+        maxWidth="xs"
+      >
+        <DialogTitle sx={{ borderBottom: '1px solid', borderColor: 'divider', pb: 2 }}>
+          <Typography sx={{ fontWeight: 700, fontSize: '1rem', color: 'primary.main' }}>
+            Install PoPLedger
+          </Typography>
+        </DialogTitle>
+        <DialogContent sx={{ pt: 3.5, display: 'flex', flexDirection: 'column', gap: 2 }}>
+          <Box sx={{ display: 'flex', gap: 1.5, alignItems: 'flex-start', p: 1.5, mt: 3, borderRadius: 2, background: alpha(theme.palette.primary.main, 0.055) }}>
+            <PhoneIphoneIcon sx={{ color: 'primary.main', mt: 0.25 }} />
+            <Box>
+              <Typography sx={{ fontWeight: 700, fontSize: '0.95rem', mb: 0.5 }}>iPhone or iPad · Safari</Typography>
+              <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.65 }}>
+                Tap <ShareIcon sx={{ fontSize: 16, verticalAlign: 'text-bottom', mx: 0.25 }} /> Share, then choose <AddToHomeScreenIcon sx={{ fontSize: 16, verticalAlign: 'text-bottom', mx: 0.25 }} /> Add to Home Screen.
+              </Typography>
+            </Box>
+          </Box>
+          <Box sx={{ display: 'flex', gap: 1.5, alignItems: 'flex-start', p: 1.5, borderRadius: 2, background: alpha(theme.palette.primary.main, 0.055) }}>
+            <AndroidIcon sx={{ color: 'primary.main', mt: 0.25 }} />
+            <Box>
+              <Typography sx={{ fontWeight: 700, fontSize: '0.95rem', mb: 0.5 }}>Android · Chrome</Typography>
+              <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.65 }}>
+                Open the browser menu, then choose Install app or Add to Home screen.
+              </Typography>
+            </Box>
+          </Box>
+          <Box sx={{ display: 'flex', gap: 1.5, alignItems: 'flex-start', p: 1.5, borderRadius: 2, background: alpha(theme.palette.primary.main, 0.055) }}>
+            <LaptopMacIcon sx={{ color: 'primary.main', mt: 0.25 }} />
+            <Box>
+              <Typography sx={{ fontWeight: 700, fontSize: '0.95rem', mb: 0.5 }}>macOS · Safari</Typography>
+              <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.65 }}>
+                Choose File → Add to Dock, or Share → Add to Dock.
+              </Typography>
+            </Box>
+          </Box>
+          <Box sx={{ display: 'flex', gap: 1.5, alignItems: 'flex-start', p: 1.5, borderRadius: 2, background: alpha(theme.palette.primary.main, 0.055) }}>
+            <DesktopWindowsIcon sx={{ color: 'primary.main', mt: 0.25 }} />
+            <Box>
+              <Typography sx={{ fontWeight: 700, fontSize: '0.95rem', mb: 0.5 }}>Desktop · Chrome or Edge</Typography>
+              <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.65 }}>
+                Open the browser menu, choose Apps or Install app, then select Install PoPLedger.
+              </Typography>
+            </Box>
+          </Box>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={() => setInstallDialogOpen(false)}>
+            Close
+          </Button>
+        </DialogActions>
+      </Dialog>
 
       <Snackbar open={errorOpen} autoHideDuration={6000} onClose={() => setErrorOpen(false)} message={errorMessage} />
+      </>
+      )}
     </Box>
   );
 }
