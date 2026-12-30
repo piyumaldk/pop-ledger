@@ -55,7 +55,6 @@ import LogoSVG from './assets/LogoSVG';
 import loginImage from './assets/image.png';
 import { terminate } from 'firebase/firestore';
 import { unwrapIcon } from './utils/iconImport';
-
 const MenuIcon = unwrapIcon(MenuIconImport);
 const CloseIcon = unwrapIcon(CloseIconImport);
 const ReceiptLongIcon = unwrapIcon(ReceiptLongIconImport);
@@ -76,12 +75,154 @@ const LaptopMacIcon = unwrapIcon(LaptopMacIconImport);
 const DesktopWindowsIcon = unwrapIcon(DesktopWindowsIconImport);
 const ShareIcon = unwrapIcon(ShareIconImport);
 const AddToHomeScreenIcon = unwrapIcon(AddToHomeScreenIconImport);
-
 type BeforeInstallPromptEvent = Event & {
   prompt: () => Promise<void>;
   userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }>;
 };
-
+type SignedOutPanelContentProps = {
+  standalone: boolean;
+  handleInstallClick: () => Promise<void>;
+  handleSignIn: () => Promise<void>;
+  resourceCounts: { games?: number | string; series?: number | string };
+  contentWidth: string;
+  descriptionWidth: string;
+};
+function SignedOutPanelContent({
+  standalone,
+  handleInstallClick,
+  handleSignIn,
+  resourceCounts,
+  contentWidth,
+  descriptionWidth,
+}: SignedOutPanelContentProps) {
+  const theme = useTheme();
+  return (
+    <Box sx={{
+      width: contentWidth,
+      maxWidth: 600,
+      px: 3,
+      position: 'relative',
+      zIndex: 1,
+      display: 'flex', flexDirection: 'column', alignItems: 'center',
+      gap: 3, textAlign: 'center',
+    }}>
+      <Box sx={{ textAlign: 'center' }}>
+        <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+          <Typography sx={{
+            fontFamily: "'Pacifico', 'Brush Script MT', cursive",
+            fontWeight: 400,
+            fontSize: '3.2rem',
+            background: 'linear-gradient(135deg, #67e8f9 0%, #22d3ee 30%, #0ea5e9 65%, #a78bfa 100%)',
+            WebkitBackgroundClip: 'text',
+            WebkitTextFillColor: 'transparent',
+            backgroundClip: 'text',
+            position: 'relative',
+            zIndex: 5,
+            marginBottom: '-18px',
+            display: 'inline-block',
+            overflow: 'visible',
+            letterSpacing: '0.01em',
+            lineHeight: 1.55,
+            transform: 'translateY(-16px)',
+            pb: 2,
+          }}>
+            PoPLedger
+          </Typography>
+          {!standalone && (
+            <Button
+              variant="outlined"
+              startIcon={<GetAppIcon />}
+              onClick={handleInstallClick}
+              sx={{
+                mt: 3,
+                mb: 2,
+                borderColor: 'primary.main',
+                color: 'primary.main',
+                borderRadius: 3,
+                px: 2.5,
+                '&:hover': {
+                  borderColor: 'primary.light',
+                  background: 'rgba(34,211,238,0.08)',
+                },
+              }}
+            >
+              Install app
+            </Button>
+          )}
+          </Box>
+        </Box>
+        <Typography sx={{
+          color: 'text.secondary',
+          fontSize: '1rem',
+          width: '100%',
+          maxWidth: 440,
+          boxSizing: 'border-box',
+          lineHeight: 1.7,
+          mx: 'auto',
+        }}>
+          Track your progress across TV series and video games with a beautiful checklist. Explore{' '}
+          <Box component="span" sx={{ color: 'primary.main', fontWeight: 600 }}>{resourceCounts.games ?? '—'} games</Box>
+          {' '}and{' '}
+          <Box component="span" sx={{ color: 'primary.main', fontWeight: 600 }}>{resourceCounts.series ?? '—'} series</Box>
+          {' '} curated just for you.
+        </Typography>
+        <Typography sx={{
+          color: 'text.secondary',
+          fontSize: '0.78rem',
+          opacity: 0.7,
+          mt: 1,
+        }}>
+          Trusted since May 2025
+        </Typography>
+      <Box sx={{ display: 'flex', gap: 2, flexWrap: 'nowrap', justifyContent: 'center' }}>
+        {[
+          { icon: <SportsEsportsIcon sx={{ fontSize: 18 }} />, label: 'Games', value: resourceCounts.games ?? '—' },
+          { icon: <MovieIcon sx={{ fontSize: 18 }} />, label: 'Series', value: resourceCounts.series ?? '—' },
+        ].map((stat) => (
+          <Box key={stat.label} sx={{
+            display: 'flex', alignItems: 'center', gap: 1, px: 2.5, py: 1.25, borderRadius: 3,
+            background: 'rgba(34,211,238,0.08)',
+            border: '1px solid rgba(34,211,238,0.2)',
+            backdropFilter: 'blur(8px)',
+          }}>
+            <Box sx={{ color: 'primary.main', display: 'flex', alignItems: 'center', lineHeight: 1 }}>{stat.icon}</Box>
+            <Typography sx={{ display: 'flex', alignItems: 'center', fontSize: '1rem', fontWeight: 700, lineHeight: 1, color: 'primary.main', whiteSpace: 'nowrap' }}>
+              {stat.value} {stat.label}
+            </Typography>
+          </Box>
+        ))}
+      </Box>
+      <Button
+        variant="outlined"
+        size="large"
+        onClick={handleSignIn}
+        sx={{
+          width: '100%', px: 3, py: 1.75, borderRadius: 3, fontSize: '1rem', fontWeight: 700,
+          borderColor: 'primary.main', color: 'primary.main', background: 'transparent',
+          '&:hover': {
+            borderColor: 'primary.light', color: 'primary.light',
+            background: alpha(theme.palette.primary.main, 0.08),
+          },
+        }}
+      >
+        <svg width="20" height="20" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" style={{ marginRight: 10, flexShrink: 0 }}>
+          <g fill="none">
+            <path fill="#4285F4" d="M43.6 20.5H42V20H24v8h11.3c-1.6 4.6-6 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.1 8.1 2.9l6-6C34 6 29.4 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.8z" />
+            <path fill="#34A853" d="M6.3 14.6l6.6 4.8C14 16.1 18.6 13 24 13c3.1 0 5.9 1.1 8.1 2.9l6-6C34 6 29.4 4 24 4 16.7 4 10.2 7.8 6.3 14.6z" />
+            <path fill="#FBBC05" d="M24 44c5.4 0 9.9-2.1 13.3-5.6l-6.3-5.2C28.9 34.6 26.6 35.5 24 35.5c-5.3 0-9.8-3.4-11.3-8h-6.6C6.1 37.1 14 44 24 44z" />
+            <path fill="#EA4335" d="M43.6 20.5H42V20H24v8h11.3c-.9 2.6-2.6 4.8-4.7 6.4l6.3 5.2C39.9 37.9 44 30.6 44 24c0-1.3-.1-2.6-.4-3.8z" />
+          </g>
+        </svg>
+        Continue with Google
+      </Button>
+      <Typography sx={{ color: 'text.secondary', textAlign: 'center', fontSize: '0.8rem', opacity: 0.75 }}>
+        Your checklist data is private to your account
+        <br />
+        Nothing stored without signing in
+      </Typography>
+    </Box>
+  );
+}
 function HeaderMenuToggler() {
   const { open, setOpen } = useMobileMenu();
   // we show the hamburger only when menu is closed; hide while open per your spec
@@ -97,13 +238,11 @@ function HeaderMenuToggler() {
     </IconButton>
   );
 }
-
 type RouteState = {
   page: 'home' | 'games' | 'series';
   id?: string;
   fromPath: boolean;
 };
-
 function readRoute(): RouteState {
   const path = window.location.pathname.replace(/\/+$/, '') || '/';
   const match = path.match(/^\/(games|series)\/([^/]+)$/);
@@ -123,19 +262,16 @@ function readRoute(): RouteState {
   }
   return { page: 'home', fromPath: false };
 }
-
 function routePath(page: 'home' | 'games' | 'series', id?: string) {
   if (page === 'home') return '/';
   return id ? `/${page}/${encodeURIComponent(id)}` : `/${page}`;
 }
-
 function writeRoute(page: 'home' | 'games' | 'series', id?: string) {
   const path = routePath(page, id);
   if (window.location.pathname !== path) {
     window.history.pushState({}, '', path);
   }
 }
-
 function AccountMenuItem({
   icon,
   children,
@@ -154,7 +290,6 @@ function AccountMenuItem({
     </MenuItem>
   );
 }
-
 export default function App() {
   const [initialRoute] = useState<RouteState>(readRoute);
   const [page, setPage] = useState<'home' | 'games' | 'series'>(() => {
@@ -183,7 +318,6 @@ export default function App() {
     || (navigator as Navigator & { standalone?: boolean }).standalone === true
   );
   const [resourceCounts, setResourceCounts] = useState<{games?: number | string, series?: number | string}>({});
-
   useEffect(() => {
     // If Firebase isn't initialized, onAuthStateChanged may be undefined. Guard against that.
     try {
@@ -202,7 +336,6 @@ export default function App() {
       return () => {};
     }
   }, []);
-
   const handleInstallClick = async () => {
     if (installPrompt) {
       await installPrompt.prompt();
@@ -213,7 +346,6 @@ export default function App() {
     }
     setInstallDialogOpen(true);
   };
-
   useEffect(() => {
     const onBeforeInstallPrompt = (event: Event) => {
       event.preventDefault();
@@ -230,7 +362,6 @@ export default function App() {
       window.removeEventListener('appinstalled', onAppInstalled);
     };
   }, []);
-
   const handleSignIn = async () => {
     try {
       if (!firebaseOk) throw new Error("Firebase not configured");
@@ -243,11 +374,9 @@ export default function App() {
       setErrorOpen(true);
     }
   };
-
   const handleMenuOpen = (event: React.MouseEvent<HTMLElement>) => {
     setAnchorEl(event.currentTarget);
   };
-
   const changePage = (p: 'home' | 'games' | 'series', id?: string) => {
     try {
       localStorage.setItem('pop-ledger.view', p);
@@ -257,7 +386,6 @@ export default function App() {
     setPage(p);
     writeRoute(p, id);
   };
-
   const [summaryOpen, setSummaryOpen] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
@@ -268,7 +396,6 @@ export default function App() {
       ? { page: initialRoute.page, id: initialRoute.id }
       : null
   );
-
   useEffect(() => {
     const onPopState = () => {
       const route = readRoute();
@@ -293,15 +420,12 @@ export default function App() {
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
   const handleFabOpen = () => setFabOpen(true);
-
   const handleFabClose = () => setFabOpen(false);
   const openSummary = () => setSummaryOpen(true);
   const closeSummary = () => setSummaryOpen(false);
   const openAbout = () => setAboutOpen(true);
   const closeAbout = () => setAboutOpen(false);
-
   const handleMenuClose = () => setAnchorEl(null);
-
   const handleSignOut = async () => {
     try {
       await signOutUser();
@@ -312,12 +436,10 @@ export default function App() {
       handleMenuClose();
     }
   };
-
   const handleHeavyRefresh = async () => {
     if (refreshingApp) return;
     setRefreshingApp(true);
     handleMenuClose();
-
     try {
       if ('serviceWorker' in navigator) {
         const registrations = await navigator.serviceWorker.getRegistrations();
@@ -339,7 +461,6 @@ export default function App() {
       window.location.href = `${window.location.pathname}?heavy=${Date.now()}${window.location.hash}`;
     }
   };
-
   useEffect(() => {
     (async () => {
       try {
@@ -353,7 +474,6 @@ export default function App() {
     })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
   useEffect(() => {
     // Set a CSS variable for dynamic viewport height to avoid mobile 100vh issues
     const setVh = () => {
@@ -365,14 +485,12 @@ export default function App() {
       }
     };
     setVh();
-
     window.addEventListener('resize', setVh);
     window.addEventListener('orientationchange', setVh);
     // Prefer visualViewport if available for more accurate heights
     if ((window as any).visualViewport) {
       (window as any).visualViewport.addEventListener('resize', setVh);
     }
-
     return () => {
       window.removeEventListener('resize', setVh);
       window.removeEventListener('orientationchange', setVh);
@@ -381,15 +499,12 @@ export default function App() {
       }
     };
   }, []);
-
   if (refreshingApp) {
     return <FullScreenLoader message="Heavy refresh in progress…" />;
   }
-
   if (authLoading) {
     return <FullScreenLoader />;
   }
-
   return (
     <Box sx={{
       height: 'calc(var(--vh, 1vh) * 100)',
@@ -398,7 +513,7 @@ export default function App() {
       pt: { xs: user ? '64px' : '0px', md: user ? '64px' : '0px' },
       overflow: 'hidden',
       position: 'relative',
-      bgcolor: 'background.default',
+      bgcolor: 'rgba(15,23,42,0.82)',
       backgroundImage: user
         ? 'radial-gradient(circle, rgba(34,211,238,0.07) 1px, transparent 1px)'
         : 'none',
@@ -412,7 +527,6 @@ export default function App() {
               {isMobile && (
                 <HeaderMenuToggler />
               )}
-
               {/* Brand */}
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mr: { xs: 'auto', md: 2 } }}>
                 <ReceiptLongIcon sx={{ color: 'primary.main', fontSize: 22 }} />
@@ -427,7 +541,6 @@ export default function App() {
                   PoPLedger
                 </Typography>
               </Box>
-
               {/* Desktop nav tabs */}
               {!isMobile && (
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5, mr: 'auto' }}>
@@ -471,10 +584,8 @@ export default function App() {
                   </Button>
                 </Box>
               )}
-
               {/* Theme toggle + user */}
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
-
                 <ButtonBase
                   onClick={handleMenuOpen}
                   sx={{
@@ -508,7 +619,6 @@ export default function App() {
                   </Typography>
                 </ButtonBase>
               </Box>
-
               <Menu
                 anchorEl={anchorEl}
                 open={Boolean(anchorEl)}
@@ -524,7 +634,6 @@ export default function App() {
                       sx={{ width: 36, height: 36, bgcolor: user.photoURL ? undefined : 'grey.700', border: '2px solid', borderColor: 'divider' }}
                       imgProps={{ crossOrigin: 'anonymous', referrerPolicy: 'no-referrer' }}
                     />
-
                     <Typography sx={{ fontWeight: 600, color: 'secondary.main' }}>{user.displayName ?? user.email}</Typography>
                   </MenuItem>
                 )}
@@ -551,7 +660,6 @@ export default function App() {
               </Menu>
             </Toolbar>
           </AppBar>
-
           <Container maxWidth={false} sx={{ marginTop: 0, px: 2, display: 'flex', justifyContent: 'center', flex: 1, minHeight: 0 }}>
             <Box sx={{ width: { xs: '100%', md: '90vw' } }}>
               {page === 'games' && (
@@ -616,7 +724,6 @@ export default function App() {
               if (id) setNavigateSelection({ page: p, id });
             }}
           />
-
           <AboutDialog
             open={aboutOpen}
             onClose={closeAbout}
@@ -626,7 +733,6 @@ export default function App() {
             }}
             onOpenSummary={() => { if (aboutOpen) closeAbout(); openSummary(); }}
           />
-
           {/* Delete my data confirmation dialog */}
           <Dialog open={deleteOpen} onClose={() => setDeleteOpen(false)} fullWidth maxWidth="xs">
             <DialogTitle sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid', borderColor: 'divider', pb: 2 }}>
@@ -666,7 +772,6 @@ export default function App() {
                       // ignore — we still sign out the user below
                       console.error('Failed to delete auth account', err);
                     }
-
                     await signOutUser();
                     setErrorMessage('All your data has been deleted. You have been signed out.');
                     setErrorOpen(true);
@@ -685,7 +790,6 @@ export default function App() {
               </Button>
             </DialogActions>
           </Dialog>
-
         </MobileMenuProvider>
         </>
       ) : (
@@ -703,35 +807,34 @@ export default function App() {
           {/* Animated gradient orbs */}
           <Box sx={{
             position: 'absolute',
-            width: { xs: 400, md: 720 },
-            height: { xs: 400, md: 720 },
+            width: { xs: 420, md: 420 },
+            height: { xs: 420, md: 420 },
             borderRadius: '50%',
             background: 'radial-gradient(circle, rgba(34,211,238,0.18) 0%, rgba(8,145,178,0.07) 40%, transparent 70%)',
-            top: '-18%', right: '-12%',
+            top: '-10%', right: '-10%',
             animation: 'floatOrb1 12s ease-in-out infinite',
             pointerEvents: 'none',
           }} />
           <Box sx={{
             position: 'absolute',
-            width: { xs: 300, md: 560 },
-            height: { xs: 300, md: 560 },
+            width: { xs: 360, md: 360 },
+            height: { xs: 360, md: 360 },
             borderRadius: '50%',
             background: 'radial-gradient(circle, rgba(139,92,246,0.16) 0%, rgba(109,40,217,0.05) 40%, transparent 70%)',
-            bottom: '-5%', left: '-12%',
+            bottom: '-8%', left: '-8%',
             animation: 'floatOrb2 9s ease-in-out infinite',
             pointerEvents: 'none',
           }} />
           <Box sx={{
             position: 'absolute',
-            width: { xs: 200, md: 380 },
-            height: { xs: 200, md: 380 },
+            width: { xs: 250, md: 250 },
+            height: { xs: 250, md: 250 },
             borderRadius: '50%',
             background: 'radial-gradient(circle, rgba(14,165,233,0.12) 0%, transparent 70%)',
-            top: '40%', left: '8%',
+            top: '42%', left: '8%',
             animation: 'floatOrb3 7s ease-in-out infinite',
             pointerEvents: 'none',
           }} />
-
           {/* Dot grid pattern */}
           <Box sx={{
             position: 'absolute', inset: 0,
@@ -739,375 +842,67 @@ export default function App() {
             backgroundSize: '28px 28px',
             pointerEvents: 'none', opacity: 0.8,
           }} />
-
           {/* Content */}
           {isMobile ? (
-          <Box sx={{
-            position: 'relative', zIndex: 1,
-            display: 'flex', flexDirection: 'column', alignItems: 'center',
-            gap: { xs: 3, md: 4 },
-            px: { xs: 3, md: 4 }, py: 6,
-            maxWidth: 600, width: '100%',
-            animation: 'fadeInUp 0.8s ease both',
-          }}>
-            {/* Logo */}
             <Box sx={{
-              width: { xs: 110, md: 150 },
-              filter: 'drop-shadow(0 0 28px rgba(34,211,238,0.45))',
-              animation: 'subtlePulse 3s ease-in-out infinite',
-            }}>
-              <LogoSVG width="100%" />
-            </Box>
-
-            {!standalone && (
-              <Button
-                variant="outlined"
-                startIcon={<GetAppIcon />}
-                onClick={handleInstallClick}
-                sx={{
-                  borderColor: 'primary.main',
-                  color: 'primary.main',
-                  borderRadius: 3,
-                  px: 2.5,
-                  '&:hover': {
-                    borderColor: 'primary.light',
-                    background: 'rgba(34,211,238,0.08)',
-                  },
-                }}
-              >
-                Install app
-              </Button>
-            )}
-
-            {/* Headline */}
-            <Box sx={{ textAlign: 'center' }}>
-              <Typography sx={{
-                fontFamily: "'Pacifico', 'Brush Script MT', cursive",
-                fontWeight: 400,
-                fontSize: { xs: '2.6rem', md: '3.8rem' },
-                background: 'linear-gradient(135deg, #67e8f9 0%, #22d3ee 30%, #0ea5e9 65%, #a78bfa 100%)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                backgroundClip: 'text',
-                position: 'relative',
-                zIndex: 5,
-                marginBottom: '-18px',
-                display: 'inline-block',
-                overflow: 'visible',
-                letterSpacing: '0.01em',
-                lineHeight: 1.55,
-                transform: 'translateY(-16px)',
-                pb: 2,
-              }}>
-                PoPLedger
-              </Typography>
-              {!standalone && (
-                <Button
-                  variant="outlined"
-                  startIcon={<GetAppIcon />}
-                  onClick={handleInstallClick}
-                  sx={{
-                    mt: 3,
-                    mb: 2,
-                    borderColor: 'primary.main',
-                    color: 'primary.main',
-                    borderRadius: 3,
-                    px: 2.5,
-                    '&:hover': {
-                      borderColor: 'primary.light',
-                      background: 'rgba(34,211,238,0.08)',
-                    },
-                  }}
-                >
-                  Install app
-                </Button>
-              )}
-              <Typography sx={{
-                color: 'text.secondary',
-                fontSize: { xs: '1rem', md: '1.1rem' },
-                maxWidth: 480, lineHeight: 1.7, mx: 'auto',
-              }}>
-                Track your progress across TV series and video games with a beautiful checklist. Explore{' '}
-                <Box component="span" sx={{ color: 'primary.main', fontWeight: 600 }}>{resourceCounts.games ?? '—'} games</Box>
-                {' '}and{' '}
-                <Box component="span" sx={{ color: 'primary.main', fontWeight: 600 }}>{resourceCounts.series ?? '—'} series</Box>
-                {' '} curated just for you.
-              </Typography>
-              <Typography sx={{
-                color: 'text.secondary',
-                fontSize: '0.78rem',
-                opacity: 0.7,
-                mt: 1,
-              }}>
-                Trusted since May 2025
-              </Typography>
-            </Box>
-
-            {/* Stats pills */}
-            <Box sx={{ display: 'flex', gap: 2, flexWrap: 'wrap', justifyContent: 'center' }}>
-              {[
-                { icon: <SportsEsportsIcon sx={{ fontSize: 18 }} />, label: 'Games', value: resourceCounts.games ?? '—' },
-                { icon: <MovieIcon sx={{ fontSize: 18 }} />, label: 'Series', value: resourceCounts.series ?? '—' },
-              ].map((stat) => (
-                <Box key={stat.label} sx={{
-                  display: 'flex', alignItems: 'center', gap: 1.5, px: 2.5, py: 1.25, borderRadius: 3,
-                  background: 'rgba(34,211,238,0.08)',
-                  border: '1px solid rgba(34,211,238,0.2)',
-                  backdropFilter: 'blur(8px)',
-                }}>
-                  <Box sx={{ color: 'primary.main' }}>{stat.icon}</Box>
-                  <Box>
-                    <Typography sx={{ fontSize: '1.2rem', fontWeight: 700, lineHeight: 1, color: 'primary.main' }}>{stat.value}</Typography>
-                    <Typography sx={{ fontSize: '0.72rem', color: 'text.secondary', fontWeight: 500 }}>{stat.label}</Typography>
-                  </Box>
-                </Box>
-              ))}
-            </Box>
-
-            {/* Sign in button */}
-            <Button
-              variant="outlined"
-              size="large"
-              onClick={handleSignIn}
-              sx={{
-                mt: 1, px: 4, py: 1.75, borderRadius: 3, fontSize: '1rem', fontWeight: 700,
-                minWidth: 260, maxWidth: '90vw',
-                borderColor: 'primary.main',
-                color: 'primary.main',
-                background: 'transparent',
-                letterSpacing: '0.01em',
-                boxShadow: 'none',
-                '&:hover': {
-                  borderColor: 'primary.light',
-                  color: 'primary.light',
-                  background: alpha(theme.palette.primary.main, 0.08),
-                  boxShadow: '0 0 0 1px rgba(34,211,238,0.25), 0 8px 28px rgba(34,211,238,0.18)',
-                  transform: 'translateY(-2px)',
-                },
-              }}
-            >
-              <svg width="20" height="20" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" style={{ marginRight: 10, flexShrink: 0 }}>
-                <g fill="none">
-                  <path fill="#4285F4" d="M43.6 20.5H42V20H24v8h11.3c-1.6 4.6-6 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.1 8.1 2.9l6-6C34 6 29.4 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.8z" />
-                  <path fill="#34A853" d="M6.3 14.6l6.6 4.8C14 16.1 18.6 13 24 13c3.1 0 5.9 1.1 8.1 2.9l6-6C34 6 29.4 4 24 4 16.7 4 10.2 7.8 6.3 14.6z" />
-                  <path fill="#FBBC05" d="M24 44c5.4 0 9.9-2.1 13.3-5.6l-6.3-5.2C28.9 34.6 26.6 35.5 24 35.5c-5.3 0-9.8-3.4-11.3-8h-6.6C6.1 37.1 14 44 24 44z" />
-                  <path fill="#EA4335" d="M43.6 20.5H42V20H24v8h11.3c-.9 2.6-2.6 4.8-4.7 6.4l6.3 5.2C39.9 37.9 44 30.6 44 24c0-1.3-.1-2.6-.4-3.8z" />
-                </g>
-              </svg>
-              Continue with Google
-            </Button>
-
-            {/* Caption */}
-            <Typography sx={{ color: 'text.secondary', textAlign: 'center', fontSize: '0.8rem', opacity: 0.75 }}>
-              Your checklist data is private to your account
-              <br />
-              Nothing stored without signing in
-            </Typography>
-          </Box>
-      ) : (
-            <Box sx={{
+              minHeight: '100vh',
+              width: '100%',
               position: 'relative',
-              zIndex: 1,
-              width: '100vw',
-              display: 'grid',
-              gridTemplateColumns: '1fr 1fr',
-              gap: 0,
+              display: 'flex',
               alignItems: 'center',
-              animation: 'fadeInUp 0.8s ease both',
+              justifyContent: 'center',
+              boxSizing: 'border-box',
+              px: 2,
+              py: 5,
+              overflow: 'hidden',
+              backgroundColor: 'rgba(15,23,42,0.82)',
+              backgroundImage: 'radial-gradient(circle, rgba(34,211,238,0.2) 1px, transparent 1px)',
+              backgroundSize: '28px 28px',
+              backdropFilter: 'blur(18px)',
             }}>
-              <Box sx={{
-                minHeight: '100vh',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                px: 5,
-                overflow: 'hidden',
-                background: '#fefefe',
-              }}>
-                <Box component="img" src={loginImage} alt="PoPLedger checklist preview" sx={{
-                  width: 'min(90%, 620px)',
-                  height: 'auto',
-                  objectFit: 'contain',
-                  borderRadius: 0,
-                  boxShadow: 'none',
-                  filter: 'none',
-                }} />
+              <Box sx={{ position: 'absolute', width: 420, height: 420, borderRadius: '50%', background: 'radial-gradient(circle, rgba(34,211,238,0.18) 0%, rgba(8,145,178,0.07) 40%, transparent 70%)', top: '-10%', right: '-10%', animation: 'floatOrb1 12s ease-in-out infinite', pointerEvents: 'none' }} />
+              <Box sx={{ position: 'absolute', width: 360, height: 360, borderRadius: '50%', background: 'radial-gradient(circle, rgba(139,92,246,0.16) 0%, rgba(109,40,217,0.05) 40%, transparent 70%)', bottom: '-8%', left: '-8%', animation: 'floatOrb2 9s ease-in-out infinite', pointerEvents: 'none' }} />
+              <Box sx={{ position: 'absolute', width: 250, height: 250, borderRadius: '50%', background: 'radial-gradient(circle, rgba(14,165,233,0.12) 0%, transparent 70%)', top: '42%', left: '8%', animation: 'floatOrb3 7s ease-in-out infinite', pointerEvents: 'none' }} />
+              <SignedOutPanelContent
+                standalone={standalone}
+                handleInstallClick={handleInstallClick}
+                handleSignIn={handleSignIn}
+                resourceCounts={resourceCounts}
+                contentWidth="100%"
+                descriptionWidth="85vw"
+              />
+            </Box>
+          ) : (
+            <Box sx={{
+              position: 'relative', zIndex: 1, width: '100vw',
+              display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 0,
+              alignItems: 'center', animation: 'fadeInUp 0.8s ease both',
+            }}>
+              <Box sx={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', px: 5, overflow: 'hidden', background: '#fefefe' }}>
+                <Box component="img" src={loginImage} alt="PoPLedger checklist preview" sx={{ width: 'min(90%, 620px)', height: 'auto', objectFit: 'contain', borderRadius: 0, boxShadow: 'none', filter: 'none' }} />
               </Box>
               <Box sx={{
-                minHeight: '100vh',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                px: 5,
-                position: 'relative',
-                overflow: 'hidden',
+                minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', px: 5,
+                position: 'relative', overflow: 'hidden',
                 backgroundColor: 'rgba(15,23,42,0.82)',
                 backgroundImage: 'radial-gradient(circle, rgba(34,211,238,0.2) 1px, transparent 1px)',
-                backgroundSize: '28px 28px',
-                backdropFilter: 'blur(18px)',
+                backgroundSize: '28px 28px', backdropFilter: 'blur(18px)',
               }}>
-              <Box sx={{
-                position: 'absolute',
-                width: 420,
-                height: 420,
-                borderRadius: '50%',
-                background: 'radial-gradient(circle, rgba(34,211,238,0.18) 0%, rgba(8,145,178,0.07) 40%, transparent 70%)',
-                top: '-10%',
-                right: '-10%',
-                animation: 'floatOrb1 12s ease-in-out infinite',
-                pointerEvents: 'none',
-              }} />
-              <Box sx={{
-                position: 'absolute',
-                width: 360,
-                height: 360,
-                borderRadius: '50%',
-                background: 'radial-gradient(circle, rgba(139,92,246,0.16) 0%, rgba(109,40,217,0.05) 40%, transparent 70%)',
-                bottom: '-8%',
-                left: '-8%',
-                animation: 'floatOrb2 9s ease-in-out infinite',
-                pointerEvents: 'none',
-              }} />
-              <Box sx={{
-                position: 'absolute',
-                width: 250,
-                height: 250,
-                borderRadius: '50%',
-                background: 'radial-gradient(circle, rgba(14,165,233,0.12) 0%, transparent 70%)',
-                top: '42%',
-                left: '8%',
-                animation: 'floatOrb3 7s ease-in-out infinite',
-                pointerEvents: 'none',
-              }} />
-              <Box sx={{
-                width: '60%',
-                maxWidth: 600,
-                px: 3,
-                position: 'relative',
-                zIndex: 1,
-                display: 'flex', flexDirection: 'column', alignItems: 'center',
-                gap: 3, textAlign: 'center',
-              }}>
-                  <Box sx={{ textAlign: 'center' }}>
-                    <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-                      <Typography sx={{
-                        fontFamily: "'Pacifico', 'Brush Script MT', cursive",
-                        fontWeight: 400,
-                        fontSize: '3.2rem',
-                        background: 'linear-gradient(135deg, #67e8f9 0%, #22d3ee 30%, #0ea5e9 65%, #a78bfa 100%)',
-                        WebkitBackgroundClip: 'text',
-                        WebkitTextFillColor: 'transparent',
-                        backgroundClip: 'text',
-                        position: 'relative',
-                        zIndex: 5,
-                        marginBottom: '-18px',
-                        display: 'inline-block',
-                        overflow: 'visible',
-                        letterSpacing: '0.01em',
-                        lineHeight: 1.55,
-                        transform: 'translateY(-16px)',
-                        pb: 2,
-                      }}>
-                        PoPLedger
-                      </Typography>
-                      {!standalone && (
-                        <Button
-                          variant="outlined"
-                          startIcon={<GetAppIcon />}
-                          onClick={handleInstallClick}
-                          sx={{
-                            mt: 3,
-                            mb: 2,
-                            borderColor: 'primary.main',
-                            color: 'primary.main',
-                            borderRadius: 3,
-                            px: 2.5,
-                            '&:hover': {
-                              borderColor: 'primary.light',
-                              background: 'rgba(34,211,238,0.08)',
-                            },
-                          }}
-                        >
-                          Install app
-                        </Button>
-                      )}
-                    </Box>
-                    <Typography sx={{
-                      color: 'text.secondary',
-                      fontSize: '1rem',
-                      width: '40vw',
-                      maxWidth: 'none',
-                      lineHeight: 1.7,
-                      mx: 'auto',
-                    }}>
-                      Track your progress across TV series and video games with a beautiful checklist. Explore{' '}
-                      <Box component="span" sx={{ color: 'primary.main', fontWeight: 600 }}>{resourceCounts.games ?? '—'} games</Box>
-                      {' '}and{' '}
-                      <Box component="span" sx={{ color: 'primary.main', fontWeight: 600 }}>{resourceCounts.series ?? '—'} series</Box>
-                      {' '} curated just for you.
-                    </Typography>
-                    <Typography sx={{
-                      color: 'text.secondary',
-                      fontSize: '0.78rem',
-                      opacity: 0.7,
-                      mt: 1,
-                    }}>
-                      Trusted since May 2025
-                    </Typography>
-                  </Box>
-                  <Box sx={{ display: 'flex', gap: 2, flexWrap: 'nowrap', justifyContent: 'center' }}>
-                    {[
-                      { icon: <SportsEsportsIcon sx={{ fontSize: 18 }} />, label: 'Games', value: resourceCounts.games ?? '—' },
-                      { icon: <MovieIcon sx={{ fontSize: 18 }} />, label: 'Series', value: resourceCounts.series ?? '—' },
-                    ].map((stat) => (
-                      <Box key={stat.label} sx={{
-                        display: 'flex', alignItems: 'center', gap: 1, px: 2.5, py: 1.25, borderRadius: 3,
-                        background: 'rgba(34,211,238,0.08)',
-                        border: '1px solid rgba(34,211,238,0.2)',
-                        backdropFilter: 'blur(8px)',
-                      }}>
-                        <Box sx={{ color: 'primary.main', display: 'flex', alignItems: 'center', lineHeight: 1 }}>{stat.icon}</Box>
-                        <Typography sx={{ display: 'flex', alignItems: 'center', fontSize: '1rem', fontWeight: 700, lineHeight: 1, color: 'primary.main', whiteSpace: 'nowrap' }}>
-                          {stat.value} {stat.label}
-                        </Typography>
-                      </Box>
-                    ))}
-                  </Box>
-                  <Button
-                    variant="outlined"
-                    size="large"
-                    onClick={handleSignIn}
-                    sx={{
-                      width: '100%', px: 3, py: 1.75, borderRadius: 3, fontSize: '1rem', fontWeight: 700,
-                      borderColor: 'primary.main', color: 'primary.main', background: 'transparent',
-                      '&:hover': {
-                        borderColor: 'primary.light', color: 'primary.light',
-                        background: alpha(theme.palette.primary.main, 0.08),
-                      },
-                    }}
-                  >
-                    <svg width="20" height="20" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" style={{ marginRight: 10, flexShrink: 0 }}>
-                      <g fill="none">
-                        <path fill="#4285F4" d="M43.6 20.5H42V20H24v8h11.3c-1.6 4.6-6 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.1 8.1 2.9l6-6C34 6 29.4 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.8z" />
-                        <path fill="#34A853" d="M6.3 14.6l6.6 4.8C14 16.1 18.6 13 24 13c3.1 0 5.9 1.1 8.1 2.9l6-6C34 6 29.4 4 24 4 16.7 4 10.2 7.8 6.3 14.6z" />
-                        <path fill="#FBBC05" d="M24 44c5.4 0 9.9-2.1 13.3-5.6l-6.3-5.2C28.9 34.6 26.6 35.5 24 35.5c-5.3 0-9.8-3.4-11.3-8h-6.6C6.1 37.1 14 44 24 44z" />
-                        <path fill="#EA4335" d="M43.6 20.5H42V20H24v8h11.3c-.9 2.6-2.6 4.8-4.7 6.4l6.3 5.2C39.9 37.9 44 30.6 44 24c0-1.3-.1-2.6-.4-3.8z" />
-                      </g>
-                    </svg>
-                    Continue with Google
-                  </Button>
-                  <Typography sx={{ color: 'text.secondary', textAlign: 'center', fontSize: '0.8rem', opacity: 0.75 }}>
-                    Your checklist data is private to your account
-                    <br />
-                    Nothing stored without signing in
-                  </Typography>
-                </Box>
+                <Box sx={{ position: 'absolute', width: 420, height: 420, borderRadius: '50%', background: 'radial-gradient(circle, rgba(34,211,238,0.18) 0%, rgba(8,145,178,0.07) 40%, transparent 70%)', top: '-10%', right: '-10%', animation: 'floatOrb1 12s ease-in-out infinite', pointerEvents: 'none' }} />
+                <Box sx={{ position: 'absolute', width: 360, height: 360, borderRadius: '50%', background: 'radial-gradient(circle, rgba(139,92,246,0.16) 0%, rgba(109,40,217,0.05) 40%, transparent 70%)', bottom: '-8%', left: '-8%', animation: 'floatOrb2 9s ease-in-out infinite', pointerEvents: 'none' }} />
+                <Box sx={{ position: 'absolute', width: 250, height: 250, borderRadius: '50%', background: 'radial-gradient(circle, rgba(14,165,233,0.12) 0%, transparent 70%)', top: '42%', left: '8%', animation: 'floatOrb3 7s ease-in-out infinite', pointerEvents: 'none' }} />
+                <SignedOutPanelContent
+                  standalone={standalone}
+                  handleInstallClick={handleInstallClick}
+                  handleSignIn={handleSignIn}
+                  resourceCounts={resourceCounts}
+                  contentWidth="60%"
+                  descriptionWidth="40vw"
+                />
               </Box>
-              </Box>
-
-      )}
+            </Box>
+          )}
       </Box>
-
       <Dialog
         open={installDialogOpen}
         onClose={() => setInstallDialogOpen(false)}
@@ -1163,7 +958,6 @@ export default function App() {
           </Button>
         </DialogActions>
       </Dialog>
-
       <Snackbar open={errorOpen} autoHideDuration={6000} onClose={() => setErrorOpen(false)} message={errorMessage} />
       </>
       )}
