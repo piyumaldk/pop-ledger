@@ -833,6 +833,14 @@ export default function App() {
                 <Box component="span" sx={{ color: 'primary.main', fontWeight: 600 }}>{resourceCounts.series ?? '—'} series</Box>
                 {' '} curated just for you.
               </Typography>
+              <Typography sx={{
+                color: 'text.secondary',
+                fontSize: '0.78rem',
+                opacity: 0.7,
+                mt: 1,
+              }}>
+                Trusted since May 2025
+              </Typography>
             </Box>
 
             {/* Stats pills */}
@@ -920,6 +928,9 @@ export default function App() {
                   width: 'min(90%, 620px)',
                   height: 'auto',
                   objectFit: 'contain',
+                  borderRadius: 0,
+                  boxShadow: 'none',
+                  filter: 'none',
                 }} />
               </Box>
               <Box sx={{
@@ -1034,6 +1045,14 @@ export default function App() {
                       {' '}and{' '}
                       <Box component="span" sx={{ color: 'primary.main', fontWeight: 600 }}>{resourceCounts.series ?? '—'} series</Box>
                       {' '} curated just for you.
+                    </Typography>
+                    <Typography sx={{
+                      color: 'text.secondary',
+                      fontSize: '0.78rem',
+                      opacity: 0.7,
+                      mt: 1,
+                    }}>
+                      Trusted since May 2025
                     </Typography>
                   </Box>
                   <Box sx={{ display: 'flex', gap: 2, flexWrap: 'nowrap', justifyContent: 'center' }}>
