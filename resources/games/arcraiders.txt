@@ -1,0 +1,248 @@
+# ARC Raiders
+
+- Picking Up The Pieces
+    👤 Shani | 📍 Any Map | 📋 — | 🏆 1,000 XP, Rattler III, 80× Medium Ammo
+- Trash Into Treasure
+    👤 Shani | 📍 Any Map | 📋 Battery, 6× Wires | 🏆 1,000 XP, Tactical Mk. 1, 3× Adrenaline Shot
+- Clearer Skies
+    👤 Shani | 📍 Any Map | 📋 3× ARC Alloy | 🏆 1,000 XP, Backpack (Hiker Color), Light Shield, 3× Sterilized Bandage
+- Off The Radar
+    👤 Shani | 📍 Any Map | 📋 — | 🏆 2,500 XP, Origin Outfit (Black White), 2× Defibrillator
+- A Bad Feeling
+    👤 Celeste | 📍 Any Map | 📋 — | 🏆 5,000 XP, 5× Duct Tape, 5× Steel Spring, 10× Metal Parts
+- The Right Tool
+    👤 Tian Wen | 📍 Any Map | 📋 — | 🏆 2,500 XP, Extended Light Mag I, Stitcher II, Cheer Emote
+- Hatch Repairs
+    👤 Shani | 📍 Any Map | 📋 — | 🏆 2,500 XP, Binoculars, Raider Hatch Key
+- A Better Use
+    👤 Tian Wen | 📍 Dam Battlegrounds, Buried City, Spaceport, The Blue Gate | 📋 — | 🏆 5,000 XP, Extended Light Magazine I, Muzzle Brake II, Stable Stock I
+- Down To Earth
+    👤 Shani | 📍 Any Map | 📋 — | 🏆 5,000 XP, Combat Mk. 1, Medium Shield
+- Greasing Her Palms
+    👤 Celeste | 📍 Dam Battlegrounds, Buried City, Spaceport | 📋 — | 🏆 5,000 XP, Lure Grenade Blueprint, 3× Electrical Components, 3× Speaker Component
+- The Trifecta
+    👤 Shani | 📍 Any Map | 📋 2× Hornet Driver, 2× Snitch Scanner, 2× Wasp Driver | 🏆 5,000 XP, Dam Control Tower Key, Origin Outfit (Orange Camo), Raider Hatch Key, 2× Defibrillator, 3× Synthesized Fuel (bonus), Combat Mk. 2 (bonus)
+- Doctor's Orders
+    👤 Lance | 📍 Any Map | 📋 Durable Cloth, Great Mullein, Syringe, 2× Antiseptic | 🏆 2,500 XP, Surge Shield Recharger, 3× Adrenaline Shot, 3× Sterilized Bandage
+- Dormant Barons
+    👤 Shani | 📍 Dam Battlegrounds, Spaceport, The Blue Gate | 📋 — | 🏆 2,500 XP, 3× Door Blocker, 3× Li'l Smoke Grenade
+- Medical Merchandise
+    👤 Lance | 📍 Dam Battlegrounds, Buried City, Spaceport | 📋 — | 🏆 2,500 XP, Backpack Charm (Banana), 3× Defibrillator, 2× Vita Shot
+- What We Left Behind
+    👤 Tian Wen | 📍 Dam Battlegrounds, Buried City, Spaceport | 📋 — | 🏆 2,500 XP, Muzzle Brake II, Stable Stock II, Vertical Grip II
+- A Reveal In Ruins
+    👤 Lance | 📍 Buried City | 📋 ESR Analyzer | 🏆 2,500 XP, Surge Shield Recharger, Tactical Mk. 3 (Healing)
+- Broken Monument
+    👤 Tian Wen | 📍 Dam Battlegrounds | 📋 First Wave Compass, First Wave Rations, First Wave Tape | 🏆 5,000 XP, Arpeggio I, Compensator II, 80× Medium Ammo
+- A Lay Of The Land
+    👤 Shani | 📍 Spaceport | 📋 LiDAR Scanner | 🏆 5,000 XP, Dam Testing Annex Key, 2× Smoke Grenade, 3× Zipline
+- Marked For Death
+    👤 Tian Wen | 📍 Buried City | 📋 — | 🏆 5,000 XP, Angled Grip II, Shotgun Choke II
+- Eyes In The Sky
+    👤 Shani | 📍 Dam Battlegrounds, Buried City, Spaceport | 📋 — | 🏆 8,000 XP, Vita Spray, 3× Tagging Grenade, 5× Yellow Light Stick
+- Straight Record
+    👤 Celeste | 📍 Dam Battlegrounds | 📋 — | 🏆 5,000 XP, 3× Advanced Mechanical Components, 5× Medium Gun Parts
+- Market Correction
+    👤 Tian Wen | 📍 Buried City | 📋 — | 🏆 5,000 XP, Compensator I, Extended Light Mag I, Silencer II
+- A Balanced Harvest
+    👤 Celeste | 📍 Dam Battlegrounds | 📋 — | 🏆 5,000 XP, 3× Advanced Mechanical Components, 3× Medium Gun Parts, 10× Steel Spring
+- Keeping The Memory
+    👤 Celeste | 📍 Dam Battlegrounds | 📋 — | 🏆 5,000 XP, 5× Duct Tape, 5× Magnet, 5× Simple Gun Parts
+- Eyes On The Prize
+    👤 Tian Wen | 📍 Buried City | 📋 3× Wires | 🏆 2,500 XP, Extended Medium Mag II, Extended Shotgun Mag II
+- Untended Garden
+    👤 Celeste | 📍 Dam Battlegrounds | 📋 — | 🏆 8,000 XP, 3× Advanced Mechanical Components, 3× Heavy Gun Parts, 5× Canister
+- After Rain Comes
+    👤 Celeste | 📍 Buried City | 📋 2× Battery, 5× Wires | 🏆 2,500 XP, 3× Antiseptic, 5× Blue Light Stick, 5× Durable Cloth
+- Echoes Of Victory Ridge
+    👤 Celeste | 📍 Dam Battlegrounds | 📋 Major Aiva's Patch | 🏆 5,000 XP, Music Box, 2× Processor, 6× Crude Explosives
+- Industrial Espionage
+    👤 Tian Wen | 📍 Buried City | 📋 — | 🏆 5,000 XP, Burletta Blueprint, 3× Mechanical Components, 3× Simple Gun Parts
+- The Root Of The Matter
+    👤 Celeste | 📍 Buried City | 📋 Experimental Seed Sample | 🏆 8,000 XP, Backpack Charm (Succulent), 1000× Coins
+- Unexpected Initiative
+    👤 Tian Wen | 📍 Buried City | 📋 Moisture Meter, Nutrient Meter | 🏆 5,000 XP, Il Toro I, Shotgun Choke II, 40× Shotgun Ammo
+- Water Troubles
+    👤 Celeste | 📍 Dam Battlegrounds | 📋 — | 🏆 5,000 XP, 3× Mechanical Components, 3× Simple Gun Parts, 3× Steel Spring
+- A Symbol Of Unification
+    👤 Celeste | 📍 Dam Battlegrounds | 📋 Raider Flag | 🏆 5,000 XP, Aviator Outfit (Dusted Cream), 3× Mod Components, 5× Duct Tape
+- Source Of The Contamination
+    👤 Celeste | 📍 Dam Battlegrounds | 📋 — | 🏆 5,000 XP, Mod Components, 5× Duct Tape, 5× Steel Spring
+- The Major's Footlocker
+    👤 Tian Wen | 📍 Dam Battlegrounds | 📋 Major Aiva's Mementos | 🏆 2,500 XP, Hullcracker Blueprint
+- Celeste's Journals
+    👤 Celeste | 📍 Dam Battlegrounds | 📋 2× Celeste's Journal | 🏆 5,000 XP, Exodus Modules, Magnetic Accelerator, 3× Heavy Gun Parts
+- Switching The Supply
+    👤 Celeste | 📍 Spaceport | 📋 — | 🏆 5,000 XP, Radio Renegade Outfit (Blue), Spaceport Trench Tower Key, 3× Synthesized Fuel
+- Back on Top
+    👤 Tian Wen | 📍 Dam Battlegrounds, Buried City, Spaceport, The Blue Gate | 📋 — | 🏆 5,000 XP, Renegade I, Stable Stock III, 80× Medium Ammo
+- A Warm Place To Rest
+    👤 Apollo | 📍 Buried City | 📋 — | 🏆 5,000 XP, Radio Renegade Outfit (Goggles), Rosary, 3× Noisemaker, 5× Blue Light Stick
+- Our Presence up There
+    👤 Shani | 📍 Dam Battlegrounds | 📋 — | 🏆 5,000 XP, Buried City Town Hall Key, Raider Hatch Key, 3× Jolt Mine
+- Prescriptions Of The Past
+    👤 Lance | 📍 Spaceport | 📋 — | 🏆 2,500 XP, Heavy Shield, Tactical Mk. 3 (Healing), 3× Adrenaline Shot
+- Lost In Transmission
+    👤 Shani | 📍 Spaceport | 📋 — | 🏆 5,000 XP, Snap Hook
+- Power Out
+    👤 Celeste | 📍 Spaceport | 📋 — | 🏆 5,000 XP, Radio Renegade Outfit (Bag), 5× Explosive Compound, 5× Oil, 5× Wires
+- Communication Hideout
+    👤 Shani | 📍 Buried City | 📋 — | 🏆 5,000 XP, Anvil III, Aviator Outfit (Crimson Racer), 40× Heavy Ammo
+- Flickering Threat
+    👤 Celeste | 📍 Dam Battlegrounds | 📋 — | 🏆 8,000 XP, Radio Renegade Outfit (Helmet), 3× Advanced Mechanical Components, 5× Medium Gun Parts, 4× Wires
+- Into The Fray
+    👤 Shani | 📍 Any Map | 📋 Leaper Pulse Unit | 🏆 10,000 XP, Radio Renegade Outfit (Grey), Vulcano III, 40× Shotgun Ammo, Combat Mk. 3 (Aggressive) (bonus), Heavy Shield (bonus)
+- Bees!
+    👤 Celeste | 📍 The Blue Gate | 📋 — | 🏆 2,500 XP, Advanced Electrical Components, 3× Sensors
+- Espresso
+    👤 Apollo | 📍 Any Map | 📋 Espresso Machine Parts | 🏆 2,500 XP, Coffee Pot, 3× Adrenaline Shot
+- Life Of A Pharmacist
+    👤 Lance | 📍 Buried City | 📋 — | 🏆 2,500 XP, Defibrillator, Surge Shield Recharger, 3× Sterilized Bandage
+- Safe Passage
+    👤 Apollo | 📍 Any Map | 📋 — | 🏆 5,000 XP, 3× Barricade Kit, 3× Shrapnel Grenade, 5× Li'l Smoke Grenade
+- Tribute To Toledo
+    👤 Celeste | 📍 Any Map | 📋 Power Rod | 🏆 2,500 XP, 2× Advanced Mechanical Components, 3× Synthesized Fuel, 5× Magnet
+- What Goes Around
+    👤 Apollo | 📍 Any Map | 📋 — | 🏆 2,500 XP, Backpack Charm (Cans), 2× Noisemaker, 3× Blaze Grenade
+- Digging Up Dirt
+    👤 Celeste | 📍 Buried City | 📋 — | 🏆 5,000 XP, 2× Advanced Electrical Components, 4× Speaker Component
+- Sparks Fly
+    👤 Apollo | 📍 Any Map | 📋 — | 🏆 5,000 XP, 2× Processor, 4× Crude Explosives, 2× Seeker Grenade, Trigger 'Nade Blueprint (bonus)
+- Building A Library
+    👤 Apollo | 📍 Buried City | 📋 3× Library Book | 🏆 2,500 XP, Explosive Mine, Heavy Fuze Grenade, Jolt Mine
+- Mixed Signals
+    👤 Shani | 📍 Any Map | 📋 Surveyor Vault | 🏆 8,000 XP, Photoelectric Cloak, Raider Hatch Key
+- Turnabout
+    👤 Celeste | 📍 Spaceport | 📋 — | 🏆 5,000 XP, 2× Heavy Gun Parts, 2× Medium Gun Parts
+- Out Of The Shadows
+    👤 Shani | 📍 Any Map | 📋 Rocketeer Driver | 🏆 10,000 XP, 2× Wolfpack, 3× Surge Shield Recharger
+- A First Foothold
+    👤 Apollo | 📍 The Blue Gate | 📋 — | 🏆 5,000 XP, 3× Heavy Fuze Grenade, 3× Shrapnel Grenade, 3× Snap Blast Grenade
+- Test Case
+    👤 Apollo | 📍 Any Map | 📋 Fireball Burner, Firefly Burner, Hornet Driver | 🏆 2,500 XP, 3× Blaze Grenade, 3× Seeker Grenade, Fireworks Box Blueprint
+- A New Type Of Plant
+    👤 Lance | 📍 Dam Battlegrounds | 📋 Possibly Toxic Plant | 🏆 2,500 XP, Vita Shot, 5× Antiseptic
+- A Rising Tide
+    👤 Celeste | 📍 Buried City, Dam Battlegrounds | 📋 — | 🏆 5,000 XP, Anvil II, Extended Barrel III, 40× Heavy Ammo, Silencer II
+- In My Image
+    👤 Lance | 📍 Stella Montis | 📋 — | 🏆 5,000 XP, 2× Looting Mk. 2, 5× Green Light Stick
+- Cold Storage
+    👤 Shani | 📍 Stella Montis | 📋 Old World Books | 🏆 8,000 XP, Raider Hatch Key, 3× Gas Mine
+- Snap And Salvage
+    👤 Tian Wen | 📍 Stella Montis | 📋 Flow Controller, Magnetron | 🏆 2,500 XP, Burletta III, Extended Light Mag II, Silencer II, 100× Light Ammo
+- Paving The Way
+    👤 Apollo | 📍 Dam Battlegrounds, Buried City, The Blue Gate | 📋 — | 🏆 5,000 XP, Advanced Electrical Components, Raider Hatch Key, 3× Seeker Grenade
+- Deciphering The Data
+    👤 Shani | 📍 Spaceport | 📋 — | 🏆 5,000 XP, 3× Defibrillator, 3× Trailblazer
+- Groundbreaking
+    👤 Apollo | 📍 The Blue Gate | 📋 — | 🏆 5,000 XP, Power Rod, Warden Outfit (Tangerine)
+- The Clean Dream
+    👤 Apollo | 📍 Spaceport, The Blue Gate | 📋 — | 🏆 5,000 XP, 2× Deadline, 3× Heavy Fuze Grenade, 3× Showstopper
+- A Toxic Trail
+    👤 Shani | 📍 Dam Battlegrounds | 📋 — | 🏆 5,000 XP, Tactical Mk. 2, 3× Gas Mine, 3× Pulse Mine, 3× Zipline
+- The Stench Of Corruption
+    👤 Shani | 📍 Spaceport | 📋 Flushing Terminal Key | 🏆 8,000 XP, Air Freshener, Dam Staff Room Key, Warden Outfit (Blue), 3× Noisemaker
+- Combat Recon
+    👤 Shani | 📍 Buried City | 📋 Spotter Relay | 🏆 8,000 XP, Fireworks Box, Radio Renegade Outfit (Red), 5× Firecracker
+- The League
+    👤 Apollo | 📍 Dam Battlegrounds, Buried City | 📋 Bicycle Pump, Deflated Football | 🏆 5,000 XP, Aviator Outfit (Faded Flush), 5× Firecracker, 5× Tagging Grenade
+- With A View
+    👤 Shani | 📍 Stella Montis | 📋 Ion Sputter, Rotary Encoder | 🏆 5,000 XP, Tactical Mk. 2, 5× Steel Spring, 5× Wires
+- On Deaf Ears
+    👤 Lance | 📍 Stella Montis | 📋 — | 🏆 5,000 XP, Shaker, Warden Outfit (Navy Blue), 3× Lure Grenade, 5× Noisemaker
+- A Prime Specimen
+    👤 Shani | 📍 The Blue Gate | 📋 — | 🏆 8,000 XP, Patrol Car Key, 3× Door Blocker
+- Bombing Run
+    👤 Shani | 📍 Any Map | 📋 Bombardier Cell | 🏆 10,000 XP, Finger Gun Emote, 30× Raider Tokens
+- Movie Night
+    👤 Apollo | 📍 Any Map | 📋 Portable TV, Stack Of Movie Tapes | 🏆 5,000 XP, Fireworks Box, 3× Showstopper, 3× Smoke Grenade
+- On The Map
+    👤 Lance | 📍 Spaceport | 📋 — | 🏆 5,000 XP, Tactical Mk. 3 (Healing), 3× Sterilized Bandage, 3× Surge Shield Recharger
+- A Dead End
+    👤 Shani | 📍 The Blue Gate | 📋 Dusty Film Reel | 🏆 8,000 XP, Patchwork (Warden Color), 2000× Coins
+- Worth Your Salt
+    👤 Celeste | 📍 Spaceport | 📋 — | 🏆 8,000 XP, Vita Spray Blueprint
+- Keeping an Eye Out
+    👤 Celeste | 📍 The Blue Gate | 📋 — | 🏆 5,000 XP, Flame Spray, 5× Pulse Mine
+- Stable Housing
+    👤 Tian Wen | 📍 Stella Montis | 📋 Project Heartwood Blueprints | 🏆 8,000 XP, Snap Hook, 5× Lure Grenade, 5× Seeker Grenade
+- Reduced to Rubble
+    👤 Shani | 📍 The Blue Gate | 📋 — | 🏆 5,000 XP, Zipline, 3× Barricade Kit, 3× Door Blocker
+- With A Trace
+    👤 Shani | 📍 The Blue Gate | 📋 — | 🏆 5,000 XP, Looting Mk. 2, Medium Shield
+- Dust On The Wires
+    👤 Shani | 📍 Spaceport | 📋 Scout Patrol Note | 🏆 8,000 XP, Backpack Charm (Fax Machine)
+- Fragmented Logs
+    👤 Shani | 📍 Stella Montis | 📋 Electrical Components | 🏆 5,000 XP, 3× Showstopper, 3× Trailblazer
+- Outstanding Balance
+    👤 Tian Wen | 📍 The Blue Gate | 📋 Dodger's Note | 🏆 5,000 XP, Aviator Outfit (Gothic Graffiti), Extended Medium Mag III, Silencer II
+- Furtive Meetings
+    👤 Shani | 📍 Stella Montis | 📋 Secret Meeting Info | 🏆 8,000 XP, Aphelion, 5× Energy Clip
+- Clamoring for Attention
+    👤 Shani | 📍 The Blue Gate | 📋 Battery, 3× Wires | 🏆 5,000 XP, 3× Tagging Grenade, 5× Lure Grenade, 5× Noisemaker
+- Waking the Grid
+    👤 Shani | 📍 Spaceport | 📋 — | 🏆 8,000 XP, Tactical Mk. 3 (Revival), 3× Vita Shot, 5× Surge Shield Recharger
+- Settled in Full
+    👤 Tian Wen | 📍 Any Map | 📋 Bastion Cell | 🏆 10,000 XP, 30× Raider Tokens
+- Last Entry
+    👤 Shani | 📍 Stella Montis | 📋 Official Shutdown Documentation, Seed Vault Box Key | 🏆 5,000 XP, Yellow Light Stick Blueprint
+- Armored Transports
+    👤 Tian Wen | 📍 The Blue Gate | 📋 — | 🏆 8,000 XP, Aviator Outfit (Blue Yellow), 3× Defibrillator, 3× Smoke Grenade
+- Battening Down
+    👤 Apollo | 📍 Riven Tides | 📋 — | 🏆 5,000 XP, Riven Tides Hotel Keycard No. 107, 3× Smoke Grenade Trap
+- Shoring Up Defenses
+    👤 Apollo | 📍 Riven Tides | 📋 ARC Alloy | 🏆 5,000 XP, 3× Barricade Kit, 3× Lure Grenade Trap, 6× Seeker Grenade
+- Collision Course
+    👤 Tian Wen | 📍 Any Map | 📋 Comet Igniter | 🏆 5,000 XP, Canto I, Extended Medium Mag III, Muzzle Brake II
+- Line in the Sand
+    👤 Celeste | 📍 Buried City | 📋 — | 🏆 8,000 XP, 2× Exodus Modules, 2× Magnetic Accelerator, 2× Magnetron
+- Safe Harbor
+    👤 Tian Wen | 📍 Riven Tides | 📋 Precision Gimbal | 🏆 5,000 XP, Surge Coil, Heavy Gun Parts, Horizontal Grip
+- A Wrench in the Works
+    👤 Celeste | 📍 Spaceport | 📋 — | 🏆 5,000 XP, Radio Renegade Outfit (Yellow), 5× Mechanical Components, 3× Mod Components
+- Exploring Pendola Pass
+    👤 Celeste | 📍 Pendola Pass | 📋 Wires | 🏆 5,000 XP, Breathtaking Snow Globe, Medium Shield, Osprey I
+- Tracks Of The Beast
+    👤 Shani | 📍 Pendola Pass | 📋 Skulker Targeter | 🏆 5,000 XP, 3× Showstopper, Grappling Hook, Skulker Targeter (bonus), Wolfpack (bonus)
+- Sizing Things Up
+    👤 Celeste | 📍 Pendola Pass | 📋 ARC Conductive Coupler | 🏆 5,000 XP, 3× Adrenaline Shot, Exodus Technical Handbook, Bettina I, 60× Heavy Ammo
+- Belly Of The Beast
+    👤 Shani | 📍 Pendola Pass | 📋 — | 🏆 10,000 XP, Snap Hook, Pendola Pass Observatory Key, 3× Shield Recharger, 3× Sterilized Bandage
+- Bait, Fetch, Blast
+    👤 Apollo | 📍 Pendola Pass | 📋 Bully Fragmenter | 🏆 10,000 XP, Bully Fragmenter, Wolfpack
+- Wires Crossed
+    👤 Celeste | 📍 The Blue Gate, Spaceport, Buried City | 📋 Snitch Scanner, Surveyor Vault, Sentinel Firing Core | 🏆 8,000 XP, Renegade I, 3× Electrical Components, 2× Zipline, 2× Crash Mat
+- Ruins And Reverberations
+    👤 Celeste | 📍 Pendola Pass | 📋 Spotter Relay | 🏆 5,000 XP, Looting Mk. 3 (Safekeeper), 2× Smoke Grenade, 2× Speaker Component, 3× Electrical Components
+- To The Skies
+    👤 Apollo | 📍 Dam Battlegrounds, The Blue Gate, Spaceport, Riven Tides | 📋 ARC Performance Steel, Pop Trigger, ARC Synthetic Resin, ARC Thermo Lining | 🏆 8,000 XP, 3× ARC Performance Steel, 3× ARC Thermo Lining, 3× ARC Synthetic Resin
+- Boarding The Frigate
+    👤 Shani | 📍 Any Map | 📋 — | 🏆 10,000 XP, Snap Hook, Wolfpack, Rascal I, 3× Launcher Ammo
+- Disrupting The Frigate
+    👤 Celeste | 📍 Any Map | 📋 — | 🏆 10,000 XP, Hullcracker I
+- Nothing Ventured
+    👤 Apollo | 📍 Any Map | 📋 3× Comet Igniter, 3× Rocketeer Driver, 6× ARC Circuitry, 6× ARC Motion Core | 🏆 8,000 XP, Deadline, Wolfpack, Deadline Blueprint (bonus)
+- Nothing Gained
+    👤 Apollo | 📍 Any Map | 📋 Queen Reactor, Matriarch Reactor | 🏆 10,000 XP, Queen Reactor, Matriarch Reactor, Bettina III, Bronze Statuette (bonus)
+- Clean Hands
+    👤 Nomadic Envoys | 📍 Pendola Pass | 📋 Equatorial Sundial | 🏆 5,000 XP, Sextant, Shield Recharger, Battered Paperback
+- Taking Stock
+    👤 Nomadic Envoys | 📍 Stella Montis, Spaceport, Dam Battlegrounds, Buried City | 📋 3× Industrial Battery | 🏆 8,000 XP, 2× Jolt Mine, Advanced Electrical Components
+- A Path Not Yours
+    👤 Nomadic Envoys | 📍 The Blue Gate | 📋 Broken Compass | 🏆 2,500 XP, Tellurion, 2× Magnet, 2× Battery, 2× Power Cable
+- Divided
+    👤 Nomadic Envoys | 📍 Pendola Pass | 📋 — | 🏆 2,500 XP, Music Box, Rusted Gear, 2× Durable Cloth, 2× Magnet
+- The First Nomads
+    👤 Shani | 📍 The Blue Gate, Stella Montis, Spaceport | 📋 — | 🏆 8,000 XP, Bobcat I, 3× Surge Coil, Tactical Mk. 3 (Healing)
+- Celeste's Childhood Drawings
+    👤 Lance | 📍 Riven Tides | 📋 — | 🏆 5,000 XP, Backpack Charm (Lance's Mixtape), 3× Sterilized Bandage
+- Celeste's Teenage Rebellion
+    👤 Celeste | 📍 Riven Tides | 📋 — | 🏆 5,000 XP, Heavy Shield, Looting Mk. 2
+- Home To Roost
+    👤 Shani | 📍 The Blue Gate | 📋 — | 🏆 5,000 XP, Surge Shield Recharger, 2× Sterilized Bandage, 2× Antiseptic
+- Someone Else's Shoes
+    👤 Celeste | 📍 Stella Montis | 📋 — | 🏆 5,000 XP, Stella Montis Medical Storage Key, 3× Herbal Bandage, 2× Shield Recharger
+- Empathetic Prototypes
+    👤 Lance | 📍 Spaceport | 📋 Project Pathos Empathy Core | 🏆 5,000 XP, Canto I, 2× Vita Shot
+- When Everything Falls
+    👤 Shani | 📍 Spaceport | 📋 — | 🏆 5,000 XP, Stiletto I, 100× Light Ammo, 3× Adrenaline Shot, Silencer I
