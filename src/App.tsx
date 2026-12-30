@@ -77,6 +77,44 @@ function HeaderMenuToggler() {
   );
 }
 
+type RouteState = {
+  page: 'home' | 'games' | 'series';
+  id?: string;
+  fromPath: boolean;
+};
+
+function readRoute(): RouteState {
+  const path = window.location.pathname.replace(/\/+$/, '') || '/';
+  const match = path.match(/^\/(games|series)\/([^/]+)$/);
+  if (match) {
+    try {
+      return {
+        page: match[1] as 'games' | 'series',
+        id: decodeURIComponent(match[2]),
+        fromPath: true,
+      };
+    } catch {
+      return { page: match[1] as 'games' | 'series', fromPath: true };
+    }
+  }
+  if (path === '/games' || path === '/series') {
+    return { page: path.slice(1) as 'games' | 'series', fromPath: true };
+  }
+  return { page: 'home', fromPath: false };
+}
+
+function routePath(page: 'home' | 'games' | 'series', id?: string) {
+  if (page === 'home') return '/';
+  return id ? `/${page}/${encodeURIComponent(id)}` : `/${page}`;
+}
+
+function writeRoute(page: 'home' | 'games' | 'series', id?: string) {
+  const path = routePath(page, id);
+  if (window.location.pathname !== path) {
+    window.history.pushState({}, '', path);
+  }
+}
+
 function AccountMenuItem({
   icon,
   children,
@@ -97,7 +135,9 @@ function AccountMenuItem({
 }
 
 export default function App() {
+  const [initialRoute] = useState<RouteState>(readRoute);
   const [page, setPage] = useState<'home' | 'games' | 'series'>(() => {
+    if (initialRoute.fromPath) return initialRoute.page;
     try {
       const v = localStorage.getItem('pop-ledger.view');
       return (v as 'home' | 'games' | 'series') ?? 'games';
@@ -153,13 +193,14 @@ export default function App() {
     setAnchorEl(event.currentTarget);
   };
 
-  const changePage = (p: 'home' | 'games' | 'series') => {
+  const changePage = (p: 'home' | 'games' | 'series', id?: string) => {
     try {
       localStorage.setItem('pop-ledger.view', p);
     } catch (e) {
       // ignore
     }
     setPage(p);
+    writeRoute(p, id);
   };
 
   const [summaryOpen, setSummaryOpen] = useState(false);
@@ -167,7 +208,35 @@ export default function App() {
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [deleteLoading, setDeleteLoading] = useState(false);
   const [confirmEmail, setConfirmEmail] = useState('');
-  const [navigateSelection, setNavigateSelection] = useState<{ page: 'games' | 'series'; id?: string } | null>(null);
+  const [navigateSelection, setNavigateSelection] = useState<{ page: 'games' | 'series'; id?: string } | null>(
+    initialRoute.fromPath && initialRoute.id && (initialRoute.page === 'games' || initialRoute.page === 'series')
+      ? { page: initialRoute.page, id: initialRoute.id }
+      : null
+  );
+
+  useEffect(() => {
+    const onPopState = () => {
+      const route = readRoute();
+      if (route.fromPath) {
+        setPage(route.page);
+        setNavigateSelection(
+          route.id && (route.page === 'games' || route.page === 'series')
+            ? { page: route.page, id: route.id }
+            : null
+        );
+        return;
+      }
+      try {
+        const saved = localStorage.getItem('pop-ledger.view');
+        setPage((saved as 'home' | 'games' | 'series') ?? 'games');
+      } catch {
+        setPage('games');
+      }
+      setNavigateSelection(null);
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
   const handleFabOpen = () => setFabOpen(true);
 
   const handleFabClose = () => setFabOpen(false);
@@ -473,7 +542,7 @@ export default function App() {
             onClose={closeSummary}
             onNavigate={(p, id) => {
               if (summaryOpen) closeSummary();
-              changePage(p);
+              changePage(p, id);
               if (id) setNavigateSelection({ page: p, id });
             }}
           />

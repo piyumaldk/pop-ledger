@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import ListDetailView from './ListDetailView';
 import type { ParsedFile } from '../utils/contentLoader';
 import { loadResources } from '../utils/contentLoader';
@@ -23,6 +23,13 @@ import {
 
 function toListItems(files: ParsedFile[]) {
   return files.map((f) => ({ id: f.id, title: f.title }));
+}
+
+function updateResourceRoute(kind: 'games' | 'series', id: string) {
+  const path = `/${kind}/${encodeURIComponent(id)}`;
+  if (window.location.pathname !== path) {
+    window.history.pushState({}, '', path);
+  }
 }
 
 function GameDetailView({ file, uid, gameId, onLoadingChange, parentLoading }: { file: ParsedFile; uid: string; gameId: string; onLoadingChange?: (l: boolean) => void; parentLoading?: boolean }) {
@@ -161,11 +168,13 @@ function SeriesDetailView({ file, uid, seriesId, onLoadingChange, parentLoading 
 
 export function GamesView({ initialSelectedIdOverride, clearInitialSelection }: { initialSelectedIdOverride?: string; clearInitialSelection?: () => void }) {
   const [files, setFiles] = useState<ParsedFile[]>([]);
-  const [currentGameId, setCurrentGameId] = useState<string | null>(null);
+  const [currentGameId, setCurrentGameId] = useState<string | null>(initialSelectedIdOverride ?? null);
   const [loading, setLoading] = useState(true);
   const [detailLoading, setDetailLoading] = useState<boolean>(false);
   const [listAnimating, setListAnimating] = useState<boolean>(false);
   const uid = auth?.currentUser?.uid ?? '';
+  const routeOverrideRef = useRef(initialSelectedIdOverride);
+  const routeSelectionAppliedRef = useRef(false);
 
   useEffect(() => {
     let mounted = true;
@@ -177,7 +186,7 @@ export function GamesView({ initialSelectedIdOverride, clearInitialSelection }: 
         ]);
         if (!mounted) return;
         setFiles(f);
-        setCurrentGameId(current?.currentGame ?? null);
+        setCurrentGameId(initialSelectedIdOverride ?? current?.currentGame ?? null);
       } catch (err) {
         console.error('Failed to load games', err);
         if (mounted) setFiles([]);
@@ -203,6 +212,7 @@ export function GamesView({ initialSelectedIdOverride, clearInitialSelection }: 
       setListAnimating(true);
       await firestoreApi.setCurrentGame(uid, gameId);
       setCurrentGameId(gameId);
+      updateResourceRoute('games', gameId);
       // keep animation briefly for the transition
       setTimeout(() => setListAnimating(false), 360);
     } catch (err) {
@@ -213,10 +223,15 @@ export function GamesView({ initialSelectedIdOverride, clearInitialSelection }: 
 
   // If a navigation requested a specific game to be selected, apply it once the files/current are loaded
   React.useEffect(() => {
-    if (initialSelectedIdOverride && initialSelectedIdOverride !== currentGameId && files.length) {
+    if (routeOverrideRef.current !== initialSelectedIdOverride) {
+      routeOverrideRef.current = initialSelectedIdOverride;
+      routeSelectionAppliedRef.current = false;
+    }
+    if (initialSelectedIdOverride && files.length && !routeSelectionAppliedRef.current) {
+      routeSelectionAppliedRef.current = true;
       handleSelect(initialSelectedIdOverride).then(() => clearInitialSelection?.());
     }
-  }, [initialSelectedIdOverride, files, currentGameId]);
+  }, [initialSelectedIdOverride, files]);
 
   // don't unmount detail while loading; parent will show a card-level loader
 
@@ -239,11 +254,13 @@ export function GamesView({ initialSelectedIdOverride, clearInitialSelection }: 
 
 export function SeriesView({ initialSelectedIdOverride, clearInitialSelection }: { initialSelectedIdOverride?: string; clearInitialSelection?: () => void }) {
   const [files, setFiles] = useState<ParsedFile[]>([]);
-  const [currentSeriesId, setCurrentSeriesId] = useState<string | null>(null);
+  const [currentSeriesId, setCurrentSeriesId] = useState<string | null>(initialSelectedIdOverride ?? null);
   const [loading, setLoading] = useState(true);
   const [detailLoading, setDetailLoading] = useState<boolean>(false);
   const [listAnimating, setListAnimating] = useState<boolean>(false);
   const uid = auth?.currentUser?.uid ?? '';
+  const routeOverrideRef = useRef(initialSelectedIdOverride);
+  const routeSelectionAppliedRef = useRef(false);
 
   useEffect(() => {
     let mounted = true;
@@ -255,7 +272,7 @@ export function SeriesView({ initialSelectedIdOverride, clearInitialSelection }:
         ]);
         if (!mounted) return;
         setFiles(f);
-        setCurrentSeriesId(current?.currentSeries ?? null);
+        setCurrentSeriesId(initialSelectedIdOverride ?? current?.currentSeries ?? null);
       } catch (err) {
         console.error('Failed to load series', err);
         if (mounted) setFiles([]);
@@ -280,6 +297,7 @@ export function SeriesView({ initialSelectedIdOverride, clearInitialSelection }:
       setListAnimating(true);
       await firestoreApi.setCurrentSeries(uid, seriesId);
       setCurrentSeriesId(seriesId);
+      updateResourceRoute('series', seriesId);
       setTimeout(() => setListAnimating(false), 360);
     } catch (err) {
       console.error('Failed to set current series', err);
@@ -288,10 +306,15 @@ export function SeriesView({ initialSelectedIdOverride, clearInitialSelection }:
   };
 
   React.useEffect(() => {
-    if (initialSelectedIdOverride && initialSelectedIdOverride !== currentSeriesId && files.length) {
+    if (routeOverrideRef.current !== initialSelectedIdOverride) {
+      routeOverrideRef.current = initialSelectedIdOverride;
+      routeSelectionAppliedRef.current = false;
+    }
+    if (initialSelectedIdOverride && files.length && !routeSelectionAppliedRef.current) {
+      routeSelectionAppliedRef.current = true;
       handleSelect(initialSelectedIdOverride).then(() => clearInitialSelection?.());
     }
-  }, [initialSelectedIdOverride, files, currentSeriesId]);
+  }, [initialSelectedIdOverride, files]);
 
   // don't unmount detail while loading; parent will show a card-level loader
 
