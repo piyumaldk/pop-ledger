@@ -182,7 +182,9 @@ export function GamesView({ initialSelectedIdOverride, clearInitialSelection }: 
       try {
         const [f, current] = await Promise.all([
           loadResources('games'),
-          uid ? firestoreApi.getCurrent(uid) : Promise.resolve(null),
+          initialSelectedIdOverride
+            ? Promise.resolve(null)
+            : uid ? firestoreApi.getCurrent(uid) : Promise.resolve(null),
         ]);
         if (!mounted) return;
         setFiles(f);
@@ -268,7 +270,9 @@ export function SeriesView({ initialSelectedIdOverride, clearInitialSelection }:
       try {
         const [f, current] = await Promise.all([
           loadResources('series'),
-          uid ? firestoreApi.getCurrent(uid) : Promise.resolve(null),
+          initialSelectedIdOverride
+            ? Promise.resolve(null)
+            : uid ? firestoreApi.getCurrent(uid) : Promise.resolve(null),
         ]);
         if (!mounted) return;
         setFiles(f);

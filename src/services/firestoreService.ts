@@ -9,6 +9,8 @@ import {
   writeBatch,
   serverTimestamp,
   Bytes,
+  getDocFromCache,
+  getDocFromServer,
 } from 'firebase/firestore';
 
 // Per-user model helpers: /users/{uid} with subcollections /games and /series
@@ -28,7 +30,13 @@ export async function setCurrentSeries(uid: string, seriesId: string | null) {
 
 export async function getCurrent(uid: string) {
   if (!db) throw new Error('Firestore not initialized');
-  const snap = await getDoc(doc(db, 'users', uid));
+  const ref = doc(db, 'users', uid);
+  let snap;
+  try {
+    snap = await getDocFromCache(ref);
+  } catch {
+    snap = await getDocFromServer(ref);
+  }
   return snap.exists() ? (snap.data() as Record<string, any>) : null;
 }
 
@@ -43,7 +51,13 @@ export async function setGame(uid: string, gameId: string, selection: Uint8Array
 
 export async function getGame(uid: string, gameId: string) {
   if (!db) throw new Error('Firestore not initialized');
-  const snap = await getDoc(doc(db, 'users', uid, 'games', gameId));
+  const ref = doc(db, 'users', uid, 'games', gameId);
+  let snap;
+  try {
+    snap = await getDocFromCache(ref);
+  } catch {
+    snap = await getDocFromServer(ref);
+  }
   return snap.exists() ? (snap.data() as Record<string, any>) : null;
 }
 
@@ -58,7 +72,13 @@ export async function setSeries(uid: string, seriesId: string, selection: Uint8A
 
 export async function getSeries(uid: string, seriesId: string) {
   if (!db) throw new Error('Firestore not initialized');
-  const snap = await getDoc(doc(db, 'users', uid, 'series', seriesId));
+  const ref = doc(db, 'users', uid, 'series', seriesId);
+  let snap;
+  try {
+    snap = await getDocFromCache(ref);
+  } catch {
+    snap = await getDocFromServer(ref);
+  }
   return snap.exists() ? (snap.data() as Record<string, any>) : null;
 }
 

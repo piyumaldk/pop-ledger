@@ -19,7 +19,7 @@ import MenuIconImport from '@mui/icons-material/Menu';
 import CloseIconImport from '@mui/icons-material/Close';
 import IconButton from '@mui/material/IconButton';
 import { MobileMenuProvider, useMobileMenu } from './contexts/MobileMenuContext';
-import { signInWithGoogle, auth, signOutUser } from "./firebase";
+import { signInWithGoogle, auth, signOutUser, db } from "./firebase";
 import ReceiptLongIconImport from '@mui/icons-material/ReceiptLong';
 import AppsIconImport from '@mui/icons-material/Apps';
 import SportsEsportsIconImport from '@mui/icons-material/SportsEsports';
@@ -45,6 +45,7 @@ import DeleteOutlineIconImport from '@mui/icons-material/DeleteOutline';
 import LogoutIconImport from '@mui/icons-material/Logout';
 import { onAuthStateChanged, User } from "firebase/auth";
 import LogoSVG from './assets/LogoSVG';
+import { terminate } from 'firebase/firestore';
 import { unwrapIcon } from './utils/iconImport';
 
 const MenuIcon = unwrapIcon(MenuIconImport);
@@ -258,25 +259,30 @@ export default function App() {
     }
   };
 
-  const handleRefreshApp = async () => {
+  const handleHeavyRefresh = async () => {
     if (refreshingApp) return;
     setRefreshingApp(true);
     handleMenuClose();
 
     try {
-      const registration = await navigator.serviceWorker?.ready;
-      await registration?.update();
-
+      if ('serviceWorker' in navigator) {
+        const registrations = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(registrations.map((registration) => registration.unregister()));
+      }
       if ('caches' in window) {
         const cacheNames = await caches.keys();
-        const appCacheNames = cacheNames.filter((cacheName) => cacheName.startsWith('workbox-'));
-        await Promise.all(appCacheNames.map((cacheName) => caches.delete(cacheName)));
+        await Promise.all(cacheNames.map((cacheName) => caches.delete(cacheName)));
       }
+      if (db) {
+        await terminate(db);
+      }
+      localStorage.clear();
+      sessionStorage.clear();
     } catch (err) {
       // A normal reload still gives the browser a chance to fetch the latest app.
       console.warn('Could not fully refresh the app cache.', err);
     } finally {
-      window.location.reload();
+      window.location.href = `${window.location.pathname}?heavy=${Date.now()}${window.location.hash}`;
     }
   };
 
@@ -321,6 +327,10 @@ export default function App() {
       }
     };
   }, []);
+
+  if (refreshingApp) {
+    return <FullScreenLoader message="Heavy refresh in progress…" />;
+  }
 
   if (authLoading) {
     return <FullScreenLoader />;
@@ -472,8 +482,8 @@ export default function App() {
                 <AccountMenuItem icon={<DeleteOutlineIcon fontSize="small" />} onClick={() => { setDeleteOpen(true); handleMenuClose(); }}>
                   Delete my data
                 </AccountMenuItem>
-                <AccountMenuItem icon={<RefreshIcon fontSize="small" />} onClick={handleRefreshApp} disabled={refreshingApp}>
-                  PWA refresh
+                <AccountMenuItem icon={<RefreshIcon fontSize="small" />} onClick={handleHeavyRefresh} disabled={refreshingApp}>
+                  Heavy refresh
                 </AccountMenuItem>
                 <AccountMenuItem icon={<LogoutIcon fontSize="small" />} onClick={handleSignOut}>
                   Log out
