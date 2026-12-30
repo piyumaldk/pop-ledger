@@ -73,9 +73,15 @@ export async function loadResources(kind: 'games' | 'series'): Promise<ParsedFil
   // Vite requires a static string literal for import.meta.glob.
   // Provide two static globs and pick the right one based on `kind`.
   // @ts-ignore - import.meta.glob types are provided by Vite at build time
-  const modulesGames = import.meta.glob('../../resources/games/*.txt', { as: 'raw' }) as Record<string, () => Promise<string>>;
+  const modulesGames = import.meta.glob('../../resources/games/*.txt', {
+    query: '?raw',
+    import: 'default',
+  }) as Record<string, () => Promise<string>>;
   // @ts-ignore
-  const modulesSeries = import.meta.glob('../../resources/series/*.txt', { as: 'raw' }) as Record<string, () => Promise<string>>;
+  const modulesSeries = import.meta.glob('../../resources/series/*.txt', {
+    query: '?raw',
+    import: 'default',
+  }) as Record<string, () => Promise<string>>;
 
   const modules = kind === 'games' ? modulesGames : modulesSeries;
 
